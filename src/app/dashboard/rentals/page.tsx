@@ -6,11 +6,15 @@ import { Booking } from '../../../types';
 import { api } from '../../../services/api';
 import Badge from '../../../components/common/Badge';
 import LoadingSpinner from '../../../components/common/LoadingSpinner';
-import { Clock, Calendar, CheckCircle, PackageOpen, ArrowRight } from 'lucide-react';
+import { Clock, Calendar, CheckCircle, PackageOpen, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function MyRentalsPage() {
   const [rentals, setRentals] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const pageSize = 6;
+  const totalPages = Math.max(1, Math.ceil(rentals.length / pageSize));
+  const paginatedRentals = rentals.slice((page - 1) * pageSize, page * pageSize);
 
   useEffect(() => {
     const fetchRentals = async () => {
@@ -84,7 +88,7 @@ export default function MyRentalsPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                {rentals.map((r) => (
+                {paginatedRentals.map((r) => (
                   <tr
                     key={r._id}
                     className="hover:bg-slate-50/50 dark:hover:bg-slate-800/40 transition-colors"
@@ -167,6 +171,30 @@ export default function MyRentalsPage() {
               </tbody>
             </table>
           </div>
+
+          {totalPages > 1 && (
+            <div className="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+              <span className="text-slate-500">
+                Page {page} of {totalPages} ({rentals.length} bookings)
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  disabled={page <= 1}
+                  onClick={() => setPage((p) => p - 1)}
+                  className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-30 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  disabled={page >= totalPages}
+                  onClick={() => setPage((p) => p + 1)}
+                  className="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 disabled:opacity-30 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>

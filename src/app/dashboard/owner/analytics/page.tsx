@@ -50,20 +50,20 @@ export default function OwnerAnalyticsPage() {
   }
 
   const { stats, charts } = data;
-  const pieColors = ['#10b981', '#0ea5e9', '#f59e0b', '#ef4444'];
+  const pieColors = ['#d97706', '#52525b', '#71717a', '#a1a1aa'];
 
   return (
     <div className="space-y-8">
       {/* Title */}
       <div>
-        <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
-          Challenge 3: Owner Performance Metrics
+        <span className="text-xs font-medium text-[#737373] dark:text-[#85858b]">
+          Owner performance
         </span>
-        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-          Fleet Revenue & Activity
+        <h1 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight mt-0.5">
+          Fleet revenue and activity
         </h1>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-          Monitor your equipment listing earnings, active bookings, and rental completion rates.
+        <p className="text-xs text-[#737373] dark:text-[#85858b] mt-1">
+          Equipment listing earnings, active bookings, and rental completion rates
         </p>
       </div>
 
@@ -103,47 +103,45 @@ export default function OwnerAnalyticsPage() {
       {/* Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Monthly Revenue Bar Chart */}
-        <div className="lg:col-span-8 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="lg:col-span-8 p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                Monthly Rental Earnings ($)
+              <h3 className="text-base font-medium text-[#171717] dark:text-[#ededed]">
+                Monthly rental earnings
               </h3>
-              <p className="text-xs text-slate-400">Net revenue credited to your owner balance</p>
+              <p className="text-xs text-[#737373] dark:text-[#85858b]">Net revenue credited to your owner balance</p>
             </div>
-            <div className="p-2 rounded-xl bg-brand-50 dark:bg-brand-950/40 text-brand-500">
-              <BarChartIcon className="w-4 h-4" />
-            </div>
+            <BarChartIcon className="w-4 h-4 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
           </div>
 
           <div className="h-72 w-full pt-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={charts.monthlyEarnings}>
-                <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                <XAxis dataKey="name" fontSize={11} stroke="#94a3b8" />
-                <YAxis fontSize={11} stroke="#94a3b8" />
+                <CartesianGrid strokeDasharray="3 3" opacity={0.12} />
+                <XAxis dataKey="name" fontSize={11} stroke="#85858b" />
+                <YAxis fontSize={11} stroke="#85858b" />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0f172a',
-                    border: 'none',
-                    borderRadius: '12px',
-                    color: '#fff',
+                    backgroundColor: '#19191b',
+                    border: '1px solid rgba(255,255,255,0.08)',
+                    borderRadius: '8px',
+                    color: '#ededed',
                     fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="earnings" fill="#f59e0b" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="earnings" fill="#d97706" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Status Distribution Pie Chart */}
-        <div className="lg:col-span-4 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div className="lg:col-span-4 p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-4">
           <div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              Rental Status Breakdown
+            <h3 className="text-base font-medium text-[#171717] dark:text-[#ededed]">
+              Rental status breakdown
             </h3>
-            <p className="text-xs text-slate-400">Completed vs Confirmed</p>
+            <p className="text-xs text-[#737373] dark:text-[#85858b]">Completed vs confirmed</p>
           </div>
 
           <div className="h-64 w-full">

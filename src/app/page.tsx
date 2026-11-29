@@ -56,7 +56,7 @@ export default function HomePage() {
       icon: Wrench,
       description: 'Excavators, skid steers, cranes & concrete mixers',
       itemsCount: '480+ Available',
-      image: 'https://images.unsplash.com/photo-1541888946425-d0fbb186c5f7?auto=format&fit=crop&w=600&q=80',
+      image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
     },
     {
       name: 'Photography Equipment',
@@ -152,88 +152,91 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="space-y-24 pb-20">
+    <div className="space-y-20 pb-20">
       {/* 1. HERO BANNER SECTION (Framer Motion) */}
-      <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-32 overflow-hidden">
-        {/* Subtle Background Glows */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-brand-500/10 via-amber-500/5 to-transparent blur-3xl pointer-events-none -z-10" />
-
+      <section className="relative pt-10 pb-16 lg:pt-16 lg:pb-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Content */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-7 space-y-6"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-700 dark:text-brand-300 text-xs font-bold uppercase tracking-wider">
-                <Zap className="w-3.5 h-3.5 text-brand-500" />
-                Trusted Commercial Equipment Marketplace
-              </div>
+              <p className="text-xs font-medium text-[#737373] dark:text-[#85858b]">
+                Commercial equipment rental marketplace
+              </p>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-[1.1]">
-                Rent Industrial & Creative Gear <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 via-amber-500 to-amber-600">Without Compromise.</span>
+              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-medium text-[#171717] dark:text-[#ededed] tracking-[-0.02em] leading-[1.06]">
+                Rent industrial and creative gear directly from verified owners
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
-                GearFlow connects industrial contractors, filmmakers, and agricultural operators with certified equipment owners. Browse, reserve, and pay securely with Stripe protection.
+              <p className="text-base sm:text-lg text-[#525252] dark:text-[#a1a1a6] leading-relaxed max-w-xl">
+                GearFlow connects contractors, film crews, and agricultural operators with inspected machinery. Browse live inventory, book dates, and pay through Stripe escrow.
               </p>
 
               {/* CTA Buttons */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center gap-4">
+              <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
                 <Link
                   href="/equipment"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-white bg-gradient-to-r from-brand-600 to-amber-500 hover:from-brand-500 hover:to-amber-400 shadow-xl shadow-brand-500/30 hover:scale-[1.02] active:scale-95 transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-medium text-white bg-[#171717] hover:bg-[#262626] dark:bg-[#ededed] dark:text-[#171717] dark:hover:bg-white transition-colors"
                 >
-                  <span>Explore All Equipment</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span>Explore equipment</span>
+                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                 </Link>
 
                 <Link
                   href="/dashboard/owner/add-equipment"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold border-2 border-slate-200 dark:border-slate-800 hover:border-brand-500 dark:hover:border-brand-500 text-slate-800 dark:text-slate-100 hover:bg-slate-100/50 dark:hover:bg-slate-900/50 transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-medium border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#19191b] text-[#171717] dark:text-[#ededed] hover:bg-[#f4f4f5] dark:hover:bg-[#232325] transition-colors"
                 >
-                  <span>List Your Equipment</span>
+                  <span>List your equipment</span>
                 </Link>
               </div>
 
               {/* Metrics Bar */}
-              <div className="pt-8 grid grid-cols-3 gap-4 border-t border-slate-200 dark:border-slate-800">
+              <div className="pt-8 grid grid-cols-3 gap-4 border-t border-black/[0.08] dark:border-white/[0.08]">
                 <div>
-                  <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">1,500+</div>
-                  <div className="text-xs font-semibold text-slate-400">Active Listings</div>
+                  <div className="text-2xl sm:text-[28px] font-medium text-[#171717] dark:text-[#ededed] tabular-nums">1,500+</div>
+                  <div className="text-xs text-[#737373] dark:text-[#85858b] mt-1">Active listings</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">99.8%</div>
-                  <div className="text-xs font-semibold text-slate-400">Verified Fleet</div>
+                  <div className="text-2xl sm:text-[28px] font-medium text-[#171717] dark:text-[#ededed] tabular-nums">99.8%</div>
+                  <div className="text-xs text-[#737373] dark:text-[#85858b] mt-1">Inspected fleet</div>
                 </div>
                 <div>
-                  <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">$4.8M+</div>
-                  <div className="text-xs font-semibold text-slate-400">Renter Savings</div>
+                  <div className="text-2xl sm:text-[28px] font-medium text-[#171717] dark:text-[#ededed] tabular-nums">$4.8M+</div>
+                  <div className="text-xs text-[#737373] dark:text-[#85858b] mt-1">Renter savings</div>
                 </div>
               </div>
             </motion.div>
 
             {/* Right Visual Image Card (Framer Motion) */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5 relative"
             >
-              <div className="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-2xl bg-white dark:bg-slate-900">
+              <div className="relative rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#19191b]">
                 <img
                   src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1000&q=80"
                   alt="Industrial Machinery"
-                  className="w-full h-[420px] object-cover"
+                  className="w-full h-64 sm:h-[360px] lg:h-[420px] object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent flex flex-col justify-end p-6 text-white">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500 text-xs font-bold w-fit mb-2">
-                    <CheckCircle className="w-3.5 h-3.5" /> Instant Delivery Available
+                <div className="p-5 border-t border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-4">
+                  <div>
+                    <h3 className="text-sm font-medium text-[#171717] dark:text-[#ededed]">
+                      Caterpillar and Bobcat Fleet
+                    </h3>
+                    <p className="text-xs text-[#737373] dark:text-[#85858b] mt-0.5">
+                      Pre-inspected machinery ready for site dispatch
+                    </p>
                   </div>
-                  <h3 className="text-xl font-bold">Caterpillar & Bobcat Ready Fleet</h3>
-                  <p className="text-xs text-slate-300 mt-1">Pre-inspected with zero downtime guarantee.</p>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#525252] dark:text-[#a1a1a6] shrink-0">
+                    <span className="w-2 h-2 rounded-full bg-[#16a34a] dark:bg-[#4cc38a]" />
+                    Live stock
+                  </span>
                 </div>
               </div>
             </motion.div>
@@ -243,15 +246,15 @@ export default function HomePage() {
 
       {/* 2. CATEGORIES SECTION (Framer Motion) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-3 mb-12">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-            Broad Industry Reach
+        <div className="space-y-2 mb-10">
+          <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
+            Equipment categories
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-            Popular Equipment Categories
+          <h2 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
+            Browse by trade and industry
           </h2>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-            From heavy earthmovers to professional Hollywood cinema packages, rent the exact gear for your trade.
+          <p className="text-sm text-[#525252] dark:text-[#a1a1a6] max-w-xl">
+            From earthmoving machinery to cinema camera packages, find the gear built for your job.
           </p>
         </div>
 
@@ -261,35 +264,34 @@ export default function HomePage() {
             return (
               <motion.div
                 key={cat.name}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
               >
                 <Link
                   href={`/equipment?category=${encodeURIComponent(cat.name)}`}
-                  className="group relative block rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:shadow-xl hover:shadow-brand-500/10 hover:border-brand-500/40 transition-all duration-300"
+                  className="group block rounded-xl overflow-hidden border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#19191b] hover:border-black/20 dark:hover:border-white/20 transition-colors"
                 >
-                  <div className="relative h-44 w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+                  <div className="relative h-44 w-full overflow-hidden bg-[#f4f4f5] dark:bg-[#232325]">
                     <img
                       src={cat.image}
                       alt={cat.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-slate-950/40 group-hover:bg-slate-950/30 transition-colors" />
-                    <div className="absolute top-3.5 left-3.5 p-2.5 rounded-2xl bg-white/90 dark:bg-slate-900/90 text-brand-600 dark:text-brand-400 shadow-md">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div className="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-900/80 text-white backdrop-blur-md">
-                      {cat.itemsCount}
-                    </div>
                   </div>
-                  <div className="p-5">
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors flex items-center justify-between">
-                      <span>{cat.name}</span>
-                      <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
+                  <div className="p-5 space-y-2">
+                    <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#85858b]">
+                      <span className="inline-flex items-center gap-2">
+                        <Icon className="w-4 h-4" strokeWidth={1.5} />
+                        <span className="font-mono tabular-nums">{cat.itemsCount}</span>
+                      </span>
+                      <ArrowRight className="w-4 h-4 text-[#737373] dark:text-[#85858b] group-hover:text-[#171717] dark:group-hover:text-[#ededed] transition-colors" strokeWidth={1.5} />
+                    </div>
+                    <h3 className="text-base font-medium text-[#171717] dark:text-[#ededed]">
+                      {cat.name}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                    <p className="text-xs text-[#525252] dark:text-[#a1a1a6]">
                       {cat.description}
                     </p>
                   </div>
@@ -302,30 +304,30 @@ export default function HomePage() {
 
       {/* 3. FEATURED EQUIPMENT SECTION (6 MongoDB Limit Items - Framer Motion) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-              Verified & Ready For Dispatch
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="space-y-1.5">
+            <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
+              Verified fleet
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight mt-1">
-              Featured Equipment
+            <h2 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
+              Featured equipment
             </h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Top-rated machinery and production gear ready for immediate reservation.
+            <p className="text-sm text-[#525252] dark:text-[#a1a1a6]">
+              Inspected machinery and production gear ready for reservation
             </p>
           </div>
           <Link
             href="/equipment"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-600 dark:text-brand-400 hover:text-brand-500 transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#b45309] dark:text-[#fbbf24] hover:underline"
           >
-            <span>View All Equipment</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>View all equipment</span>
+            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
           </Link>
         </div>
 
         {loading ? (
-          <div className="py-20 text-center text-slate-400 animate-pulse font-medium">
-            Loading featured machinery...
+          <div className="py-16 text-center text-sm text-[#737373] dark:text-[#85858b]">
+            Loading featured machinery
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -337,35 +339,33 @@ export default function HomePage() {
       </section>
 
       {/* 4. WHY CHOOSE US SECTION */}
-      <section className="bg-slate-100 dark:bg-slate-900/60 py-20 border-y border-slate-200 dark:border-slate-800">
+      <section className="bg-[#f4f4f5] dark:bg-[#0f0f10] py-16 border-y border-black/[0.08] dark:border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-3 mb-16">
-            <span className="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-              Platform Benefits
+          <div className="space-y-2 mb-12">
+            <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
+              Platform standards
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-              Why Industry Pros Choose GearFlow
+            <h2 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
+              Why contractors rent on GearFlow
             </h2>
-            <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-              We eliminate equipment downtime, broker commissions, and uncertain fleet maintenance.
+            <p className="text-sm text-[#525252] dark:text-[#a1a1a6] max-w-xl">
+              Direct owner pricing, documented maintenance, and escrow-backed reservations.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {whyChooseUs.map((feature, idx) => {
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {whyChooseUs.map((feature) => {
               const Icon = feature.icon;
               return (
                 <div
                   key={feature.title}
-                  className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-md transition-shadow space-y-4"
+                  className="p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-3"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                  <Icon className="w-5 h-5 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
+                  <h3 className="text-base font-medium text-[#171717] dark:text-[#ededed]">
                     {feature.title}
                   </h3>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                  <p className="text-sm text-[#525252] dark:text-[#a1a1a6] leading-relaxed">
                     {feature.description}
                   </p>
                 </div>
@@ -377,15 +377,15 @@ export default function HomePage() {
 
       {/* 5. EXTRA SECTION 1: HOW IT WORKS */}
       <section id="how-it-works" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-3 mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-            Streamlined Process
+        <div className="space-y-2 mb-12">
+          <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
+            Rental workflow
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-            How GearFlow Operates
+          <h2 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
+            How GearFlow works
           </h2>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-            Rent and dispatch heavy machinery or high-end cameras in 4 simple steps.
+          <p className="text-sm text-[#525252] dark:text-[#a1a1a6] max-w-xl">
+            Reserve heavy machinery or camera packages in four steps.
           </p>
         </div>
 
@@ -393,15 +393,15 @@ export default function HomePage() {
           {howItWorksSteps.map((step) => (
             <div
               key={step.step}
-              className="relative p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3"
+              className="p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-3"
             >
-              <div className="text-4xl font-black text-brand-500/30">
+              <div className="text-sm font-mono text-[#737373] dark:text-[#85858b] tabular-nums">
                 {step.step}
               </div>
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h3 className="text-base font-medium text-[#171717] dark:text-[#ededed]">
                 {step.title}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-[#525252] dark:text-[#a1a1a6] leading-relaxed">
                 {step.desc}
               </p>
             </div>
@@ -411,15 +411,15 @@ export default function HomePage() {
 
       {/* 6. CUSTOMER REVIEWS SECTION (At least 4 reviews) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-3 mb-16">
-          <span className="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-            Verified Contractor Feedback
+        <div className="space-y-2 mb-12">
+          <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
+            Customer reviews
           </span>
-          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-            Trusted by Builders & Creators
+          <h2 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
+            Feedback from builders and crews
           </h2>
-          <p className="text-sm sm:text-base text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-            Read authentic reviews from enterprise superintendents, event producers, and cinematographers.
+          <p className="text-sm text-[#525252] dark:text-[#a1a1a6] max-w-xl">
+            Reviews from site superintendents, event producers, and cinematographers.
           </p>
         </div>
 
@@ -427,31 +427,30 @@ export default function HomePage() {
           {reviews.map((rev, idx) => (
             <div
               key={idx}
-              className="flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm"
+              className="flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08]"
             >
               <div className="space-y-3">
-                {/* 5 Stars */}
-                <div className="flex items-center gap-1 text-amber-400">
+                <div className="flex items-center gap-1 text-amber-500">
                   {[...Array(rev.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-current" />
+                    <Star key={i} className="w-3.5 h-3.5 fill-current" strokeWidth={1.5} />
                   ))}
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic">
+                <p className="text-xs text-[#525252] dark:text-[#a1a1a6] leading-relaxed">
                   "{rev.comment}"
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-3">
+              <div className="mt-6 pt-4 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center gap-3">
                 <img
                   src={rev.customerPhoto}
                   alt={rev.customerName}
-                  className="w-10 h-10 rounded-full object-cover border border-brand-500/30"
+                  className="w-9 h-9 rounded-full object-cover"
                 />
-                <div>
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-white">
+                <div className="min-w-0">
+                  <h4 className="text-xs font-medium text-[#171717] dark:text-[#ededed] truncate">
                     {rev.customerName}
                   </h4>
-                  <p className="text-[10px] text-slate-400 truncate max-w-[150px]">
+                  <p className="text-[11px] text-[#737373] dark:text-[#85858b] truncate">
                     {rev.customerRole}
                   </p>
                 </div>
@@ -463,30 +462,30 @@ export default function HomePage() {
 
       {/* 7. EXTRA SECTION 2: OWNER FLEET MONETIZATION / CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-slate-900 via-brand-950 to-slate-900 text-white p-8 sm:p-12 lg:p-16 border border-brand-500/30 shadow-2xl">
-          <div className="max-w-2xl space-y-5">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/20 text-brand-300 text-xs font-bold uppercase tracking-wider">
-              <TrendingUp className="w-3.5 h-3.5" /> Turn Idle Equipment Into Revenue
+        <div className="rounded-2xl bg-[#171717] dark:bg-[#19191b] text-[#ededed] p-8 sm:p-12 border border-white/[0.08]">
+          <div className="max-w-2xl space-y-4">
+            <span className="text-xs font-medium text-[#a1a1a6] block">
+              For equipment owners
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
-              Own Idle Equipment? Monetize Your Fleet with Full Insurance.
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight leading-tight">
+              List idle machinery and manage rentals in one place
             </h2>
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-              Join thousands of certified contractors and production rental houses earning passive revenue on excavators, generators, tractors, and camera bodies.
+            <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed">
+              Set daily, weekly, or monthly rates on excavators, generators, tractors, and camera packages with Stripe-protected payouts.
             </p>
-            <div className="pt-2 flex flex-col sm:flex-row gap-4">
+            <div className="pt-2 flex flex-col sm:flex-row gap-3">
               <Link
                 href="/dashboard/owner/add-equipment"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl font-bold text-slate-950 bg-brand-400 hover:bg-brand-300 shadow-lg shadow-brand-500/30 active:scale-95 transition-all"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-medium text-[#171717] bg-[#ededed] hover:bg-white transition-colors"
               >
-                <span>Start Listing Today</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>List equipment</span>
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl font-semibold border border-white/20 hover:bg-white/10 text-white transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-medium border border-white/[0.12] hover:bg-white/[0.06] text-[#ededed] transition-colors"
               >
-                <span>Talk to Fleet Specialist</span>
+                <span>Contact fleet support</span>
               </Link>
             </div>
           </div>

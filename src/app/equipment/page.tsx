@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Equipment } from '../../types';
 import { api } from '../../services/api';
@@ -17,7 +17,7 @@ import {
   PackageOpen,
 } from 'lucide-react';
 
-export default function AllEquipmentPage() {
+function AllEquipmentContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -101,37 +101,37 @@ export default function AllEquipmentPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Header */}
-      <div className="space-y-2">
-        <span className="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-400">
-          Verified Fleet
+      <div className="space-y-1.5">
+        <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
+          Verified fleet
         </span>
-        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
-          All Equipment Catalog
+        <h1 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
+          All equipment catalog
         </h1>
-        <p className="text-sm text-slate-500 dark:text-slate-400">
-          Explore {totalItems} industrial, creative, and agricultural machines ready for immediate rent.
+        <p className="text-sm text-[#525252] dark:text-[#a1a1a6] tabular-nums">
+          {totalItems} industrial, creative, and agricultural machines available for rent
         </p>
       </div>
 
       {/* Search & Filter Bar (Challenge 1) */}
-      <div className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+      <div className="p-5 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-4">
         {/* Top search & sorting row */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
           {/* Search Box */}
           <form onSubmit={handleSearchSubmit} className="md:col-span-8 flex items-center gap-2">
             <div className="relative flex-grow">
-              <Search className="w-4 h-4 text-slate-400 absolute left-4 top-3.5" />
+              <Search className="w-4 h-4 text-[#737373] dark:text-[#85858b] absolute left-3.5 top-3" strokeWidth={1.5} />
               <input
                 type="text"
-                placeholder="Search by equipment name, brand, or location (e.g. Caterpillar, Austin, Sony)..."
+                placeholder="Search by name, brand, or location"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-11 pr-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
+                className="w-full pl-10 pr-4 py-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5] dark:bg-[#232325] text-[#171717] dark:text-[#ededed] text-sm outline-none focus:ring-2 focus:ring-amber-500/40"
               />
             </div>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-2xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-500 transition-colors shadow-sm"
+              className="px-4 py-2 rounded-lg text-sm font-medium text-white bg-[#171717] hover:bg-[#262626] dark:bg-[#ededed] dark:text-[#171717] dark:hover:bg-white transition-colors"
             >
               Search
             </button>
@@ -139,14 +139,14 @@ export default function AllEquipmentPage() {
 
           {/* Sort Dropdown */}
           <div className="md:col-span-4 flex items-center justify-end gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-slate-400 shrink-0" />
+            <SlidersHorizontal className="w-4 h-4 text-[#737373] dark:text-[#85858b] shrink-0" strokeWidth={1.5} />
             <select
               value={sort}
               onChange={(e) => {
                 setSort(e.target.value);
                 setPage(1);
               }}
-              className="w-full py-2.5 px-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
+              className="w-full py-2 px-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5] dark:bg-[#232325] text-[#171717] dark:text-[#ededed] text-sm outline-none focus:ring-2 focus:ring-amber-500/40"
             >
               <option value="recently-added">Sort: Recently Added</option>
               <option value="price-low-to-high">Sort: Price Low to High</option>
@@ -321,5 +321,19 @@ export default function AllEquipmentPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function AllEquipmentPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[70vh] flex items-center justify-center">
+          <LoadingSpinner size="lg" label="Loading equipment catalog..." />
+        </div>
+      }
+    >
+      <AllEquipmentContent />
+    </Suspense>
   );
 }

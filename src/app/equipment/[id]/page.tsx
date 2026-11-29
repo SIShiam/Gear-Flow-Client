@@ -172,7 +172,7 @@ export default function EquipmentDetailsPage() {
             <img
               src={equipment.image}
               alt={equipment.name}
-              className="w-full h-[400px] sm:h-[480px] object-cover object-center"
+              className="w-full h-64 sm:h-[400px] lg:h-[460px] object-cover object-center"
             />
             <div className="absolute top-4 left-4">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-200 backdrop-blur-md shadow-md">
@@ -249,37 +249,37 @@ export default function EquipmentDetailsPage() {
         </div>
 
         {/* Right Column: Pricing, Booking Card, Owner Card */}
-        <div className="lg:col-span-5 space-y-6 sticky top-28">
+        <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
           {/* Reservation Box */}
-          <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border-2 border-brand-500/30 dark:border-brand-500/40 shadow-xl space-y-6">
+          <div className="p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-5">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                Standard Rental Rate
+              <span className="text-xs font-medium text-[#737373] dark:text-[#85858b]">
+                Rental rate
               </span>
-              <div className="text-4xl font-black text-slate-900 dark:text-white mt-1">
+              <div className="text-3xl font-semibold text-[#171717] dark:text-[#ededed] mt-1 tabular-nums">
                 ${equipment.rentalPrice}
-                <span className="text-sm font-semibold text-slate-400">
+                <span className="text-sm font-normal text-[#737373] dark:text-[#85858b]">
                   /{equipment.rentalType.toLowerCase()}
                 </span>
               </div>
             </div>
 
-            <div className="space-y-3 py-3 border-y border-slate-100 dark:border-slate-800 text-xs">
+            <div className="space-y-3 py-3 border-y border-black/[0.06] dark:border-white/[0.06] text-xs">
               <div className="flex justify-between items-center">
-                <span className="text-slate-500">Fleet Availability</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200">
-                  {equipment.availableQuantity} Unit(s) Ready
+                <span className="text-[#737373] dark:text-[#85858b]">Fleet availability</span>
+                <span className="font-medium text-[#171717] dark:text-[#ededed] tabular-nums">
+                  {equipment.availableQuantity} unit(s)
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-slate-500">Escrow Security</span>
-                <span className="font-bold text-emerald-600 dark:text-emerald-400">
-                  Stripe Protected
+                <span className="text-[#737373] dark:text-[#85858b]">Escrow security</span>
+                <span className="font-medium text-[#16a34a] dark:text-[#4cc38a]">
+                  Stripe protected
                 </span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-slate-500">Pick-up / Delivery</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200">
+                <span className="text-[#737373] dark:text-[#85858b]">Pick-up / Delivery</span>
+                <span className="font-medium text-[#171717] dark:text-[#ededed]">
                   {equipment.location}
                 </span>
               </div>
@@ -289,10 +289,9 @@ export default function EquipmentDetailsPage() {
             <button
               onClick={() => setBookingModalOpen(true)}
               disabled={!isAvailable}
-              className="w-full py-4 rounded-2xl font-bold text-white bg-gradient-to-r from-brand-600 to-amber-500 hover:from-brand-500 hover:to-amber-400 shadow-xl shadow-brand-500/25 active:scale-95 transition-all disabled:opacity-50 flex items-center justify-center gap-2 text-base"
+              className="w-full py-3 rounded-lg text-sm font-medium text-white bg-[#171717] hover:bg-[#262626] dark:bg-[#ededed] dark:text-[#171717] dark:hover:bg-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
-              <Zap className="w-5 h-5" />
-              <span>{isAvailable ? 'Book This Equipment' : 'Rented Out (Out of Stock)'}</span>
+              <span>{isAvailable ? 'Book this equipment' : 'Out of stock'}</span>
             </button>
           </div>
 

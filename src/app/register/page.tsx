@@ -4,12 +4,14 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
+import { uploadImageToImgBB } from '../../utils/imgbb';
 import {
   Wrench,
   Mail,
   Lock,
   User,
   Image as ImageIcon,
+  Upload,
   Check,
   X,
   UserPlus,
@@ -28,6 +30,22 @@ export default function RegisterPage() {
   const [password, setPassword] = useState('');
   const [role, setRole] = useState<'Customer' | 'Owner'>('Customer');
   const [submitting, setSubmitting] = useState(false);
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingPhoto(true);
+    try {
+      const url = await uploadImageToImgBB(file);
+      setPhotoURL(url);
+      Swal.fire({ icon: 'success', title: 'Photo Uploaded', timer: 1500, showConfirmButton: false });
+    } catch (err: any) {
+      Swal.fire({ icon: 'info', title: 'Upload Notice', text: err.message });
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
 
   // Live password validation checklist
   const hasUpperCase = /[A-Z]/.test(password);
@@ -77,23 +95,23 @@ export default function RegisterPage() {
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <Link href="/" className="inline-flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-brand-600 to-amber-400 flex items-center justify-center text-white shadow-md">
-              <Wrench className="w-5 h-5 -rotate-12" />
+            <div className="w-8 h-8 rounded-lg bg-[#171717] dark:bg-[#ededed] flex items-center justify-center text-white dark:text-[#171717]">
+              <Wrench className="w-4 h-4" strokeWidth={1.75} />
             </div>
-            <span className="text-2xl font-black text-slate-900 dark:text-white">
-              Gear<span className="text-brand-500">Flow</span>
+            <span className="text-[17px] font-semibold text-[#171717] dark:text-[#ededed]">
+              GearFlow
             </span>
           </Link>
-          <h2 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-            Create Your Account
+          <h2 className="text-2xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
+            Create your account
           </h2>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Join the verified marketplace as a Renter or Equipment Owner
+          <p className="text-xs text-[#737373] dark:text-[#85858b]">
+            Join the marketplace as a customer or equipment owner
           </p>
         </div>
 
         {/* Form Container */}
-        <div className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl space-y-5">
+        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-5">
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Account Role Selector */}
             <div>
@@ -167,17 +185,30 @@ export default function RegisterPage() {
             {/* Photo URL (Direct Link or ImgBB) */}
             <div>
               <label className="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">
-                Profile Photo (Direct Link or ImgBB)
+                Profile Photo (Direct Link or ImgBB Upload)
               </label>
-              <div className="relative">
-                <input
-                  type="url"
-                  placeholder="https://i.ibb.co/... or https://images.unsplash.com/..."
-                  value={photoURL}
-                  onChange={(e) => setPhotoURL(e.target.value)}
-                  className="w-full px-4 py-2.5 pl-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
-                />
-                <ImageIcon className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <div className="flex flex-col sm:flex-row gap-2">
+                <div className="relative flex-1">
+                  <input
+                    type="url"
+                    placeholder="https://i.ibb.co/... or https://images.unsplash.com/..."
+                    value={photoURL}
+                    onChange={(e) => setPhotoURL(e.target.value)}
+                    className="w-full px-4 py-2.5 pl-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
+                  />
+                  <ImageIcon className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                </div>
+                <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer transition-colors shrink-0">
+                  <Upload className="w-3.5 h-3.5 text-brand-500" />
+                  <span>{uploadingPhoto ? 'Uploading...' : 'ImgBB'}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoUpload}
+                    disabled={uploadingPhoto}
+                    className="hidden"
+                  />
+                </label>
               </div>
             </div>
 
@@ -230,10 +261,10 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3 rounded-xl font-bold text-white bg-gradient-to-r from-brand-600 to-amber-500 hover:from-brand-500 hover:to-amber-400 shadow-md shadow-brand-500/25 active:scale-95 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-2.5 rounded-lg text-sm font-medium text-white bg-[#171717] hover:bg-[#262626] dark:bg-[#ededed] dark:text-[#171717] dark:hover:bg-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
-              <UserPlus className="w-4 h-4" />
-              <span>{submitting ? 'Creating Account...' : 'Complete Registration'}</span>
+              <UserPlus className="w-4 h-4" strokeWidth={1.5} />
+              <span>{submitting ? 'Creating account' : 'Create account'}</span>
             </button>
           </form>
 

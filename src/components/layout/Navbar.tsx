@@ -12,9 +12,7 @@ import {
   User as UserIcon,
   LogOut,
   LayoutDashboard,
-  ShieldCheck,
   ChevronDown,
-  Sparkles,
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
@@ -40,36 +38,31 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md transition-colors">
+    <header className="sticky top-0 z-40 w-full border-b border-black/[0.08] dark:border-white/[0.08] bg-[#fafafa]/95 dark:bg-[#141415]/95 backdrop-blur-sm transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16">
           {/* Brand Logo & Name */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-600 to-amber-400 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
-              <Wrench className="w-6 h-6 transform -rotate-12" />
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-lg bg-[#171717] dark:bg-[#ededed] flex items-center justify-center text-white dark:text-[#171717]">
+              <Wrench className="w-4 h-4" strokeWidth={1.75} />
             </div>
-            <div>
-              <span className="text-2xl font-black tracking-tight text-slate-900 dark:text-white flex items-center gap-1">
-                Gear<span className="text-brand-500">Flow</span>
-              </span>
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 -mt-1">
-                Rental Marketplace
-              </span>
-            </div>
+            <span className="text-[17px] font-semibold tracking-tight text-[#171717] dark:text-[#ededed]">
+              GearFlow
+            </span>
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+          <nav className="hidden md:flex items-center gap-1">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.label}
                   href={link.href}
-                  className={`px-3.5 py-2 rounded-xl text-sm font-semibold transition-all duration-150 ${
+                  className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? 'text-brand-600 dark:text-brand-400 bg-brand-50/80 dark:bg-brand-950/40'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-slate-800/60'
+                      ? 'text-[#171717] dark:text-[#ededed] bg-black/[0.05] dark:bg-white/[0.07]'
+                      : 'text-[#525252] dark:text-[#a1a1a6] hover:text-[#171717] dark:hover:text-[#ededed] hover:bg-black/[0.03] dark:hover:bg-white/[0.04]'
                   }`}
                 >
                   {link.label}
@@ -86,49 +79,48 @@ export const Navbar: React.FC = () => {
               <div className="relative">
                 <button
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2.5 p-1.5 pr-3 rounded-full border border-slate-200 dark:border-slate-800 hover:border-brand-500/50 bg-white/60 dark:bg-slate-900/60 transition-all shadow-sm"
+                  className="flex items-center gap-2 p-1 pr-2.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] hover:bg-black/[0.03] dark:hover:bg-white/[0.04] bg-white dark:bg-[#19191b] transition-colors"
                 >
                   <img
                     src={user.photoURL || 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80'}
                     alt={user.name}
-                    className="w-8 h-8 rounded-full object-cover border border-brand-500/40"
+                    className="w-7 h-7 rounded-md object-cover"
                   />
                   <div className="text-left text-xs">
-                    <p className="font-bold text-slate-800 dark:text-slate-100 leading-tight truncate max-w-[110px]">
+                    <p className="font-medium text-[#171717] dark:text-[#ededed] leading-tight truncate max-w-[110px]">
                       {user.name.split(' ')[0]}
                     </p>
-                    <span className="text-[10px] font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider">
+                    <span className="text-[11px] text-[#737373] dark:text-[#85858b]">
                       {user.role}
                     </span>
                   </div>
-                  <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+                  <ChevronDown className="w-3.5 h-3.5 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
                 </button>
 
                 {/* User Dropdown Menu */}
                 {userDropdownOpen && (
                   <div
                     onMouseLeave={() => setUserDropdownOpen(false)}
-                    className="absolute right-0 mt-2 w-64 rounded-2xl glass-panel shadow-2xl p-2.5 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
+                    className="absolute right-0 mt-2 w-60 rounded-xl surface-panel p-1.5 z-50"
                   >
-                    <div className="px-3 py-2.5 border-b border-slate-100 dark:border-slate-800/80 mb-1">
-                      <p className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                    <div className="px-3 py-2 border-b border-black/[0.06] dark:border-white/[0.06] mb-1">
+                      <p className="text-sm font-medium text-[#171717] dark:text-[#ededed] truncate">
                         {user.name}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
+                      <p className="text-xs text-[#737373] dark:text-[#85858b] truncate">
                         {user.email}
                       </p>
-                      <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full bg-brand-100 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300">
-                        <ShieldCheck className="w-3 h-3" />
-                        Role: {user.role}
-                      </div>
+                      <p className="mt-1 text-[11px] font-mono text-[#525252] dark:text-[#a1a1a6]">
+                        {user.role}
+                      </p>
                     </div>
 
                     <Link
                       href={getDashboardHref()}
                       onClick={() => setUserDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-950/40 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-[#171717] dark:text-[#ededed] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
                     >
-                      <LayoutDashboard className="w-4 h-4 text-brand-500" />
+                      <LayoutDashboard className="w-4 h-4 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
                       Dashboard
                     </Link>
 
@@ -141,9 +133,9 @@ export const Navbar: React.FC = () => {
                           : '/dashboard/profile'
                       }
                       onClick={() => setUserDropdownOpen(false)}
-                      className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                      className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-[#525252] dark:text-[#a1a1a6] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors"
                     >
-                      <UserIcon className="w-4 h-4 text-slate-400" />
+                      <UserIcon className="w-4 h-4 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
                       My Profile
                     </Link>
 
@@ -152,25 +144,25 @@ export const Navbar: React.FC = () => {
                         setUserDropdownOpen(false);
                         logout();
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors mt-1"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium text-[#dc2626] dark:text-[#e5484d] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors mt-0.5"
                     >
-                      <LogOut className="w-4 h-4" />
+                      <LogOut className="w-4 h-4" strokeWidth={1.5} />
                       Logout
                     </button>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2">
                 <Link
                   href="/login"
-                  className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white transition-colors"
+                  className="px-3.5 py-2 rounded-lg text-sm font-medium text-[#525252] dark:text-[#a1a1a6] hover:text-[#171717] dark:hover:text-[#ededed] transition-colors"
                 >
                   Login
                 </Link>
                 <Link
                   href="/register"
-                  className="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-600 to-amber-500 hover:from-brand-500 hover:to-amber-400 shadow-md shadow-brand-500/25 transition-all transform active:scale-95"
+                  className="px-4 py-2 rounded-lg text-sm font-medium text-white bg-[#171717] hover:bg-[#262626] dark:bg-[#ededed] dark:text-[#171717] dark:hover:bg-white transition-colors"
                 >
                   Register
                 </Link>
@@ -183,10 +175,10 @@ export const Navbar: React.FC = () => {
             <ThemeToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"
+              className="p-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-[#171717] dark:text-[#ededed]"
               aria-label="Toggle Navigation"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? <X className="w-5 h-5" strokeWidth={1.5} /> : <Menu className="w-5 h-5" strokeWidth={1.5} />}
             </button>
           </div>
         </div>
@@ -194,33 +186,33 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 pt-3 pb-6 space-y-2">
+        <div className="md:hidden border-t border-black/[0.08] dark:border-white/[0.08] bg-[#fafafa] dark:bg-[#141415] px-4 pt-3 pb-5 space-y-1">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
-              className="block px-3.5 py-2.5 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="block px-3 py-2 rounded-lg text-sm font-medium text-[#525252] dark:text-[#a1a1a6] hover:text-[#171717] dark:hover:text-[#ededed] hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
             >
               {link.label}
             </Link>
           ))}
 
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
+          <div className="pt-3 mt-2 border-t border-black/[0.08] dark:border-white/[0.08]">
             {user ? (
-              <div className="space-y-2">
-                <div className="flex items-center gap-3 px-3 py-2 bg-slate-50 dark:bg-slate-900 rounded-xl">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-3 px-3 py-2 bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] rounded-lg">
                   <img
                     src={user.photoURL}
                     alt={user.name}
-                    className="w-10 h-10 rounded-full object-cover"
+                    className="w-9 h-9 rounded-md object-cover"
                   />
                   <div>
-                    <p className="text-sm font-bold text-slate-900 dark:text-white">
+                    <p className="text-sm font-medium text-[#171717] dark:text-[#ededed]">
                       {user.name}
                     </p>
-                    <p className="text-xs text-brand-600 dark:text-brand-400 font-semibold">
-                      Role: {user.role}
+                    <p className="text-xs text-[#737373] dark:text-[#85858b]">
+                      {user.role}
                     </p>
                   </div>
                 </div>
@@ -228,9 +220,9 @@ export const Navbar: React.FC = () => {
                 <Link
                   href={getDashboardHref()}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-base font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/40"
+                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#171717] dark:text-[#ededed] bg-black/[0.05] dark:bg-white/[0.07]"
                 >
-                  <LayoutDashboard className="w-5 h-5" />
+                  <LayoutDashboard className="w-4 h-4" strokeWidth={1.5} />
                   Dashboard
                 </Link>
 
@@ -239,9 +231,9 @@ export const Navbar: React.FC = () => {
                     setMobileMenuOpen(false);
                     logout();
                   }}
-                  className="w-full flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-base font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                  className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium text-[#dc2626] dark:text-[#e5484d] hover:bg-black/[0.04] dark:hover:bg-white/[0.05]"
                 >
-                  <LogOut className="w-5 h-5" />
+                  <LogOut className="w-4 h-4" strokeWidth={1.5} />
                   Logout
                 </button>
               </div>
@@ -250,14 +242,14 @@ export const Navbar: React.FC = () => {
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-center py-2.5 rounded-xl text-sm font-bold border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200"
+                  className="text-center py-2 rounded-lg text-sm font-medium border border-black/[0.08] dark:border-white/[0.08] text-[#171717] dark:text-[#ededed]"
                 >
                   Login
                 </Link>
                 <Link
                   href="/register"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-center py-2.5 rounded-xl text-sm font-bold text-white bg-brand-600"
+                  className="text-center py-2 rounded-lg text-sm font-medium text-white bg-[#171717] dark:bg-[#ededed] dark:text-[#171717]"
                 >
                   Register
                 </Link>

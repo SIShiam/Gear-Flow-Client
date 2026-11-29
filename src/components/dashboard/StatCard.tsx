@@ -19,45 +19,31 @@ export const StatCard: React.FC<StatCardProps> = ({
   title,
   value,
   subtitle,
-  icon: Icon,
   trend,
-  color = 'amber',
 }) => {
-  const colorStyles = {
-    amber: 'text-amber-500 bg-amber-50 dark:bg-amber-950/40 border-amber-200/60 dark:border-amber-900/40',
-    blue: 'text-sky-500 bg-sky-50 dark:bg-sky-950/40 border-sky-200/60 dark:border-sky-900/40',
-    emerald: 'text-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200/60 dark:border-emerald-900/40',
-    purple: 'text-purple-500 bg-purple-50 dark:bg-purple-950/40 border-purple-200/60 dark:border-purple-900/40',
-  };
-
   return (
-    <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
-      <div className="flex items-start justify-between">
-        <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-            {title}
-          </span>
-          <h3 className="text-2xl lg:text-3xl font-black text-slate-900 dark:text-white mt-1">
-            {value}
-          </h3>
-        </div>
-        <div className={`p-3 rounded-2xl border ${colorStyles[color]}`}>
-          <Icon className="w-5 h-5" />
-        </div>
+    <div className="p-5 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] flex flex-col justify-between">
+      <div>
+        <span className="text-xs font-normal text-[#737373] dark:text-[#85858b]">
+          {title}
+        </span>
+        <h3 className="text-2xl lg:text-[28px] font-medium text-[#171717] dark:text-[#ededed] mt-1.5 tabular-nums leading-none">
+          {value}
+        </h3>
       </div>
 
       {(subtitle || trend) && (
-        <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
+        <div className="mt-4 pt-3 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between text-xs">
           {subtitle && (
-            <span className="text-slate-500 dark:text-slate-400">{subtitle}</span>
+            <span className="text-[#737373] dark:text-[#85858b]">{subtitle}</span>
           )}
           {trend && (
             <span
-              className={`font-bold ${
-                trend.positive ? 'text-emerald-500' : 'text-rose-500'
+              className={`font-medium tabular-nums ${
+                trend.positive ? 'text-[#16a34a] dark:text-[#4cc38a]' : 'text-[#dc2626] dark:text-[#e5484d]'
               }`}
             >
-              {trend.positive ? '↑ ' : '↓ '}
+              {trend.positive ? '+' : ''}
               {trend.value}
             </span>
           )}

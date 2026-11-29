@@ -1,14 +1,27 @@
 import type { Metadata } from 'next';
+import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '../context/ThemeContext';
 import { AuthProvider } from '../context/AuthContext';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 
+const ibmPlexSans = IBM_Plex_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-sans',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  variable: '--font-mono',
+});
+
 export const metadata: Metadata = {
-  title: 'GearFlow | Enterprise Equipment Rental Platform',
+  title: 'GearFlow | Commercial Equipment Rental Marketplace',
   description:
-    'Rent industrial, construction, camera, and agricultural equipment seamlessly with verified owners, escrow protection, and Stripe instant payments.',
+    'Rent industrial, construction, camera, and agricultural equipment with verified owners, escrow protection, and Stripe payments.',
   keywords: [
     'equipment rental',
     'heavy machinery rental',
@@ -25,8 +38,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-brand-500 selection:text-white">
+    <html lang="en" className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#141415] text-[#171717] dark:text-[#ededed] antialiased selection:bg-amber-600 selection:text-white">
         <ThemeProvider>
           <AuthProvider>
             <Navbar />

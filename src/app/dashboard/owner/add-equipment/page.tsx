@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '../../../../services/api';
+import { uploadImageToImgBB } from '../../../../utils/imgbb';
 import Swal from 'sweetalert2';
 import {
   PlusCircle,
@@ -13,6 +14,7 @@ import {
   Layers,
   FileText,
   Image as ImageIcon,
+  Upload,
   CheckCircle2,
 } from 'lucide-react';
 
@@ -32,6 +34,22 @@ export default function AddEquipmentPage() {
   const [image, setImage] = useState('');
   const [terms, setTerms] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingImage(true);
+    try {
+      const url = await uploadImageToImgBB(file);
+      setImage(url);
+      Swal.fire({ icon: 'success', title: 'Equipment Image Uploaded', timer: 1500, showConfirmButton: false });
+    } catch (err: any) {
+      Swal.fire({ icon: 'info', title: 'Upload Notice', text: err.message });
+    } finally {
+      setUploadingImage(false);
+    }
+  };
 
   const categories = [
     'Construction Equipment',
@@ -280,16 +298,29 @@ export default function AddEquipmentPage() {
           <div>
             <label className="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1.5 flex items-center gap-1.5">
               <ImageIcon className="w-3.5 h-3.5 text-brand-500" />
-              Equipment High-Resolution Image (Direct Link or ImgBB) *
+              Equipment High-Resolution Image (ImgBB Upload or Direct Link) *
             </label>
-            <input
-              type="url"
-              required
-              placeholder="https://images.unsplash.com/... or https://i.ibb.co/..."
-              value={image}
-              onChange={(e) => setImage(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
-            />
+            <div className="flex flex-col sm:flex-row gap-2">
+              <input
+                type="url"
+                required
+                placeholder="https://images.unsplash.com/... or https://i.ibb.co/..."
+                value={image}
+                onChange={(e) => setImage(e.target.value)}
+                className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
+              />
+              <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer transition-colors shrink-0">
+                <Upload className="w-4 h-4 text-brand-500" />
+                <span>{uploadingImage ? 'Uploading...' : 'Upload to ImgBB'}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  disabled={uploadingImage}
+                  className="hidden"
+                />
+              </label>
+            </div>
             {image && (
               <div className="mt-3 w-40 h-24 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100">
                 <img src={image} alt="Preview" className="w-full h-full object-cover" />
