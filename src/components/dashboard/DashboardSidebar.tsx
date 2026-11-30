@@ -90,19 +90,41 @@ export const DashboardSidebar: React.FC = () => {
         </div>
 
         {/* Desktop User Badge Profile Summary */}
-        <div className="hidden lg:flex p-4 rounded-[20px] bg-[#F2F0F1] dark:bg-[#1C1C1E] mb-6 items-center gap-3">
+        <div
+          className={`hidden lg:flex p-4 rounded-[20px] mb-6 items-center gap-3 ${
+            user.role === 'Admin'
+              ? 'bg-indigo-950 text-white'
+              : user.role === 'Owner'
+              ? 'bg-emerald-950 text-white'
+              : 'bg-[#F2F0F1] dark:bg-[#1C1C1E]'
+          }`}
+        >
           <img
             src={user.photoURL}
             alt={user.name}
-            className="w-12 h-12 rounded-full object-cover border border-black/10 dark:border-white/15 shrink-0"
+            className="w-12 h-12 rounded-full object-cover border border-white/20 shrink-0"
           />
           <div className="overflow-hidden">
-            <h4 className="font-bold text-black dark:text-white text-sm truncate">
+            <h4
+              className={`font-bold text-sm truncate ${
+                user.role === 'Admin' || user.role === 'Owner'
+                  ? 'text-white'
+                  : 'text-black dark:text-white'
+              }`}
+            >
               {user.name}
             </h4>
-            <span className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-black text-white dark:bg-white dark:text-black">
+            <span
+              className={`mt-1 inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${
+                user.role === 'Admin'
+                  ? 'bg-indigo-500/30 text-indigo-200'
+                  : user.role === 'Owner'
+                  ? 'bg-emerald-500/30 text-emerald-200'
+                  : 'bg-black text-white dark:bg-white dark:text-black'
+              }`}
+            >
               <ShieldCheck className="w-3 h-3" />
-              {user.role}
+              {user.role === 'Admin' ? 'Platform Admin' : user.role === 'Owner' ? 'Fleet Owner' : 'Customer'}
             </span>
           </div>
         </div>
