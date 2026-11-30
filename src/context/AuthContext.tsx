@@ -206,21 +206,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       throw new Error(data.message || 'Invalid admin credentials');
     } catch (error: any) {
-      // Fallback for seeded Admin or locally registered Admin when remote DB is unreachable/timing out
-      const localAdmins: Array<{ id: string; name: string; email: string; password: string }> =
+      // Fallback for updated or seeded Admin when remote DB is unreachable/timing out
+      const savedCreds: { email?: string; password?: string; name?: string } =
         typeof window !== 'undefined'
-          ? JSON.parse(localStorage.getItem('gearflow_local_admins') || '[]')
-          : [];
+          ? JSON.parse(localStorage.getItem('gearflow_admin_credentials') || '{}')
+          : {};
 
-      const matchedLocal = localAdmins.find(
-        (a) => a.email.toLowerCase() === cleanEmail && a.password === password
-      );
-      const isSeededAdmin = cleanEmail === 'admin@gearflow.com' && password === 'Admin123!';
+      const hasCustomCreds = Boolean(savedCreds.email && savedCreds.password);
+      const isMatchedCustom =
+        hasCustomCreds &&
+        cleanEmail === savedCreds.email!.toLowerCase() &&
+        password === savedCreds.password;
 
-      if (isSeededAdmin || matchedLocal) {
+      const isSeededAdmin =
+        !hasCustomCreds && cleanEmail === 'admin@gearflow.com' && password === 'Admin123!';
+
+      if (isMatchedCustom || isSeededAdmin) {
         const adminUser: User = {
-          id: matchedLocal?.id || 'u-admin-seeded',
-          name: matchedLocal?.name || 'Alexander Sterling (Platform Admin)',
+          id: 'u-admin-seeded',
+          name: savedCreds.name || 'Alexander Sterling (Platform Admin)',
           email: cleanEmail,
           role: 'Admin',
           photoURL: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
