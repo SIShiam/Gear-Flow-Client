@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
-import { Wrench, Mail, Lock, LogIn, Shield, User, Briefcase, Crown, ArrowRight } from 'lucide-react';
+import { Mail, Lock, LogIn, User, Briefcase } from 'lucide-react';
 
 function LoginContent() {
   const router = useRouter();
@@ -38,7 +38,7 @@ function LoginContent() {
     }
   };
 
-  const handleQuickDemo = async (role: 'Customer' | 'Owner' | 'Admin') => {
+  const handleQuickDemo = async (role: 'Customer' | 'Owner') => {
     setSubmitting(true);
     await quickDemoLogin(role);
     setSubmitting(false);
@@ -46,56 +46,45 @@ function LoginContent() {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#F2F0F1]/60 dark:bg-[#0A0A0A]">
       <div className="max-w-md w-full space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#171717] dark:bg-[#ededed] flex items-center justify-center text-white dark:text-[#171717]">
-              <Wrench className="w-4 h-4" strokeWidth={1.75} />
-            </div>
-            <span className="text-[17px] font-semibold text-[#171717] dark:text-[#ededed]">
-              GearFlow
+          <Link href="/" className="inline-block">
+            <span className="font-display font-black text-3xl tracking-tighter uppercase text-black dark:text-white">
+              GEARFLOW
             </span>
           </Link>
-          <h2 className="text-2xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
-            Sign in to your account
-          </h2>
-          <p className="text-xs text-[#737373] dark:text-[#85858b]">
+          <h1 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-black dark:text-white">
+            Sign In
+          </h1>
+          <p className="text-xs sm:text-sm text-black/60 dark:text-white/60">
             Access your bookings, favorites, or equipment fleet dashboard
           </p>
         </div>
 
         {/* Form Container */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-5">
-          {/* Quick Demo Login Bar for Examiner */}
-          <div className="p-3 rounded-xl bg-[#f4f4f5] dark:bg-[#232325] border border-black/[0.06] dark:border-white/[0.06] text-center space-y-2">
-            <span className="text-xs font-medium text-[#525252] dark:text-[#a1a1a6] block">
-              Quick demo login
+        <div className="p-6 sm:p-8 rounded-[24px] bg-white dark:bg-[#161618] border border-black/10 dark:border-white/10 space-y-5 shadow-sm">
+          {/* Quick Demo Login Bar */}
+          <div className="p-3.5 rounded-[16px] bg-[#F0F0F0] dark:bg-[#1C1C1E] text-center space-y-2.5">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-black/55 dark:text-white/55 block">
+              Quick Demo Access
             </span>
-            <div className="grid grid-cols-3 gap-1.5 text-xs">
-              <button
-                type="button"
-                onClick={() => handleQuickDemo('Admin')}
-                className="py-1.5 px-2 rounded-lg bg-white dark:bg-[#19191b] text-[#171717] dark:text-[#ededed] font-medium border border-black/[0.08] dark:border-white/[0.08] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-colors flex items-center justify-center gap-1.5"
-              >
-                <Crown className="w-3.5 h-3.5 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
-                <span>Admin</span>
-              </button>
+            <div className="grid grid-cols-2 gap-2 text-xs">
               <button
                 type="button"
                 onClick={() => handleQuickDemo('Owner')}
-                className="py-1.5 px-2 rounded-lg bg-white dark:bg-[#19191b] text-[#171717] dark:text-[#ededed] font-medium border border-black/[0.08] dark:border-white/[0.08] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-colors flex items-center justify-center gap-1.5"
+                className="py-2 px-3 rounded-full bg-white dark:bg-[#161618] text-black dark:text-white font-semibold border border-black/10 dark:border-white/10 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors flex items-center justify-center gap-1.5"
               >
-                <Briefcase className="w-3.5 h-3.5 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
+                <Briefcase className="w-3.5 h-3.5" />
                 <span>Owner</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleQuickDemo('Customer')}
-                className="py-1.5 px-2 rounded-lg bg-white dark:bg-[#19191b] text-[#171717] dark:text-[#ededed] font-medium border border-black/[0.08] dark:border-white/[0.08] hover:bg-black/[0.03] dark:hover:bg-white/[0.05] transition-colors flex items-center justify-center gap-1.5"
+                className="py-2 px-3 rounded-full bg-white dark:bg-[#161618] text-black dark:text-white font-semibold border border-black/10 dark:border-white/10 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors flex items-center justify-center gap-1.5"
               >
-                <User className="w-3.5 h-3.5 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
+                <User className="w-3.5 h-3.5" />
                 <span>Customer</span>
               </button>
             </div>
@@ -104,8 +93,8 @@ function LoginContent() {
           {/* Email / Password Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6] mb-1">
-                Email address
+              <label className="block text-xs font-semibold text-black/70 dark:text-white/70 mb-1.5">
+                Email Address
               </label>
               <div className="relative">
                 <input
@@ -114,14 +103,14 @@ function LoginContent() {
                   placeholder="name@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 pl-10 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5] dark:bg-[#232325] text-[#171717] dark:text-[#ededed] text-sm outline-none focus:ring-2 focus:ring-amber-500/40"
+                  className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
                 />
-                <Mail className="w-4 h-4 text-[#737373] dark:text-[#85858b] absolute left-3.5 top-3" strokeWidth={1.5} />
+                <Mail className="w-4 h-4 text-black/40 dark:text-white/40 absolute left-4 top-3.5" />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#525252] dark:text-[#a1a1a6] mb-1">
+              <label className="block text-xs font-semibold text-black/70 dark:text-white/70 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -131,29 +120,29 @@ function LoginContent() {
                   placeholder="••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-2.5 pl-10 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5] dark:bg-[#232325] text-[#171717] dark:text-[#ededed] text-sm outline-none focus:ring-2 focus:ring-amber-500/40"
+                  className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
                 />
-                <Lock className="w-4 h-4 text-[#737373] dark:text-[#85858b] absolute left-3.5 top-3" strokeWidth={1.5} />
+                <Lock className="w-4 h-4 text-black/40 dark:text-white/40 absolute left-4 top-3.5" />
               </div>
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 rounded-lg text-sm font-medium text-white bg-[#171717] hover:bg-[#262626] dark:bg-[#ededed] dark:text-[#171717] dark:hover:bg-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-full text-sm font-semibold text-white bg-black hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
-              <LogIn className="w-4 h-4" strokeWidth={1.5} />
-              <span>{submitting ? 'Signing in' : 'Sign in with email'}</span>
+              <LogIn className="w-4 h-4" />
+              <span>{submitting ? 'Signing in...' : 'Sign In with Email'}</span>
             </button>
           </form>
 
           {/* Divider */}
           <div className="relative flex items-center justify-center">
-            <div className="border-t border-slate-200 dark:border-slate-800 w-full" />
-            <span className="bg-white dark:bg-slate-900 px-3 text-xs text-slate-400 uppercase font-semibold">
+            <div className="border-t border-black/10 dark:border-white/10 w-full" />
+            <span className="bg-white dark:bg-[#161618] px-3 text-[11px] text-black/45 dark:text-white/45 uppercase font-semibold whitespace-nowrap">
               Or Continue With
             </span>
-            <div className="border-t border-slate-200 dark:border-slate-800 w-full" />
+            <div className="border-t border-black/10 dark:border-white/10 w-full" />
           </div>
 
           {/* Google Login Button */}
@@ -161,7 +150,7 @@ function LoginContent() {
             type="button"
             onClick={handleGoogleLogin}
             disabled={submitting}
-            className="w-full py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 font-semibold text-sm flex items-center justify-center gap-3 transition-colors shadow-sm"
+            className="w-full py-3 px-4 rounded-full border border-black/15 dark:border-white/15 bg-white dark:bg-[#1C1C1E] text-black dark:text-white hover:bg-[#F0F0F0] dark:hover:bg-white/10 font-semibold text-sm flex items-center justify-center gap-3 transition-colors"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path
@@ -185,11 +174,11 @@ function LoginContent() {
           </button>
 
           {/* Redirect to Register */}
-          <div className="pt-2 text-center text-xs text-slate-500">
-            Don't have an account yet?{' '}
+          <div className="pt-1 text-center text-xs text-black/60 dark:text-white/60">
+            Don&apos;t have an account yet?{' '}
             <Link
               href="/register"
-              className="font-bold text-brand-600 dark:text-brand-400 hover:underline"
+              className="font-bold text-black dark:text-white underline"
             >
               Register here
             </Link>

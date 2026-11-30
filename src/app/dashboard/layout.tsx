@@ -36,7 +36,7 @@ export default function DashboardLayout({
   return (
     <div className="flex flex-col lg:flex-row min-h-[calc(100vh-5rem)]">
       <DashboardSidebar />
-      <section className="flex-1 p-4 sm:p-6 lg:p-10 bg-slate-50/60 dark:bg-slate-950/60 overflow-y-auto min-w-0">
+      <section className="flex-1 p-4 sm:p-6 lg:p-10 bg-[#F9F9F9] dark:bg-[#0A0A0A] overflow-y-auto min-w-0">
         <div className="max-w-6xl mx-auto space-y-6 sm:space-y-8">{children}</div>
       </section>
     </div>

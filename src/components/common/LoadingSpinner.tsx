@@ -15,17 +15,17 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
 }) => {
   const sizeClasses = {
     sm: 'w-5 h-5 border-2',
-    md: 'w-10 h-10 border-3',
-    lg: 'w-16 h-16 border-4',
+    md: 'w-10 h-10 border-[3px]',
+    lg: 'w-14 h-14 border-4',
   };
 
   const spinner = (
     <div className="flex flex-col items-center justify-center gap-3">
       <div
-        className={`${sizeClasses[size]} border-brand-500 border-t-transparent rounded-full animate-spin`}
+        className={`${sizeClasses[size]} border-black dark:border-white border-t-transparent dark:border-t-transparent rounded-full animate-spin`}
       />
       {label && (
-        <p className="text-sm font-medium text-slate-500 dark:text-slate-400 animate-pulse">
+        <p className="text-sm font-medium text-black/55 dark:text-white/55 animate-pulse">
           {label}
         </p>
       )}
@@ -34,7 +34,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
 
   if (fullScreen) {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/80 dark:bg-slate-950/80 backdrop-blur-sm">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/85 dark:bg-[#0A0A0A]/85 backdrop-blur-sm">
         {spinner}
       </div>
     );

@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import { uploadImageToImgBB } from '../../utils/imgbb';
 import {
-  Wrench,
   Mail,
   Lock,
   User,
@@ -15,7 +14,6 @@ import {
   Check,
   X,
   UserPlus,
-  ShieldCheck,
   Building,
 } from 'lucide-react';
 import Swal from 'sweetalert2';
@@ -90,54 +88,51 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#F2F0F1]/60 dark:bg-[#0A0A0A]">
       <div className="max-w-md w-full space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-[#171717] dark:bg-[#ededed] flex items-center justify-center text-white dark:text-[#171717]">
-              <Wrench className="w-4 h-4" strokeWidth={1.75} />
-            </div>
-            <span className="text-[17px] font-semibold text-[#171717] dark:text-[#ededed]">
-              GearFlow
+          <Link href="/" className="inline-block">
+            <span className="font-display font-black text-3xl tracking-tighter uppercase text-black dark:text-white">
+              GEARFLOW
             </span>
           </Link>
-          <h2 className="text-2xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
-            Create your account
-          </h2>
-          <p className="text-xs text-[#737373] dark:text-[#85858b]">
+          <h1 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-black dark:text-white">
+            Create Account
+          </h1>
+          <p className="text-xs sm:text-sm text-black/60 dark:text-white/60">
             Join the marketplace as a customer or equipment owner
           </p>
         </div>
 
         {/* Form Container */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-5">
+        <div className="p-6 sm:p-8 rounded-[24px] bg-white dark:bg-[#161618] border border-black/10 dark:border-white/10 space-y-5 shadow-sm">
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Account Role Selector */}
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-semibold text-black/70 dark:text-white/70 mb-2">
                 I Want To Register As:
               </label>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setRole('Customer')}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-2 ${
+                  className={`py-2.5 px-3 rounded-full text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 ${
                     role === 'Customer'
-                      ? 'bg-brand-500 text-white border-brand-500 shadow-md shadow-brand-500/20'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      ? 'bg-black text-white dark:bg-white dark:text-black'
+                      : 'bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black/70 dark:text-white/70 hover:bg-black/10 dark:hover:bg-white/10'
                   }`}
                 >
                   <User className="w-3.5 h-3.5" />
-                  <span>Customer (Renter)</span>
+                  <span>Customer</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setRole('Owner')}
-                  className={`py-2.5 px-3 rounded-xl text-xs font-bold border transition-all flex items-center justify-center gap-2 ${
+                  className={`py-2.5 px-3 rounded-full text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 ${
                     role === 'Owner'
-                      ? 'bg-brand-500 text-white border-brand-500 shadow-md shadow-brand-500/20'
-                      : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                      ? 'bg-black text-white dark:bg-white dark:text-black'
+                      : 'bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black/70 dark:text-white/70 hover:bg-black/10 dark:hover:bg-white/10'
                   }`}
                 >
                   <Building className="w-3.5 h-3.5" />
@@ -148,7 +143,7 @@ export default function RegisterPage() {
 
             {/* Name */}
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-black/70 dark:text-white/70 mb-1.5">
                 Full Name or Company Name
               </label>
               <div className="relative">
@@ -158,15 +153,15 @@ export default function RegisterPage() {
                   placeholder="e.g. John Doe or Apex Rentals"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-4 py-2.5 pl-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
                 />
-                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                <User className="w-4 h-4 text-black/40 dark:text-white/40 absolute left-4 top-3.5" />
               </div>
             </div>
 
             {/* Email */}
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-black/70 dark:text-white/70 mb-1.5">
                 Email Address
               </label>
               <div className="relative">
@@ -176,30 +171,30 @@ export default function RegisterPage() {
                   placeholder="name@company.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-2.5 pl-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
                 />
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                <Mail className="w-4 h-4 text-black/40 dark:text-white/40 absolute left-4 top-3.5" />
               </div>
             </div>
 
             {/* Photo URL (Direct Link or ImgBB) */}
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">
-                Profile Photo (Direct Link or ImgBB Upload)
+              <label className="block text-xs font-semibold text-black/70 dark:text-white/70 mb-1.5">
+                Profile Photo (Link or ImgBB Upload)
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
                 <div className="relative flex-1">
                   <input
                     type="url"
-                    placeholder="https://i.ibb.co/... or https://images.unsplash.com/..."
+                    placeholder="https://i.ibb.co/..."
                     value={photoURL}
                     onChange={(e) => setPhotoURL(e.target.value)}
-                    className="w-full px-4 py-2.5 pl-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
+                    className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
                   />
-                  <ImageIcon className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                  <ImageIcon className="w-4 h-4 text-black/40 dark:text-white/40 absolute left-4 top-3.5" />
                 </div>
-                <label className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 cursor-pointer transition-colors shrink-0">
-                  <Upload className="w-3.5 h-3.5 text-brand-500" />
+                <label className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-full border border-black/15 dark:border-white/15 bg-white dark:bg-[#1C1C1E] text-xs font-semibold text-black dark:text-white hover:bg-[#F0F0F0] dark:hover:bg-white/10 cursor-pointer transition-colors shrink-0">
+                  <Upload className="w-3.5 h-3.5" />
                   <span>{uploadingPhoto ? 'Uploading...' : 'ImgBB'}</span>
                   <input
                     type="file"
@@ -214,7 +209,7 @@ export default function RegisterPage() {
 
             {/* Password */}
             <div>
-              <label className="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-black/70 dark:text-white/70 mb-1.5">
                 Password
               </label>
               <div className="relative">
@@ -224,16 +219,16 @@ export default function RegisterPage() {
                   placeholder="Create secure password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-2.5 pl-10 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
+                  className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
                 />
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+                <Lock className="w-4 h-4 text-black/40 dark:text-white/40 absolute left-4 top-3.5" />
               </div>
 
               {/* Password Validation Live Indicator Checklist */}
-              <div className="mt-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-1.5 text-[11px]">
+              <div className="mt-2.5 p-3.5 rounded-[16px] bg-[#F2F0F1] dark:bg-[#1C1C1E] space-y-1.5 text-[11px]">
                 <div
                   className={`flex items-center gap-1.5 ${
-                    hasUpperCase ? 'text-emerald-600 font-bold' : 'text-slate-400'
+                    hasUpperCase ? 'text-emerald-600 font-bold' : 'text-black/45 dark:text-white/45'
                   }`}
                 >
                   {hasUpperCase ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
@@ -241,7 +236,7 @@ export default function RegisterPage() {
                 </div>
                 <div
                   className={`flex items-center gap-1.5 ${
-                    hasLowerCase ? 'text-emerald-600 font-bold' : 'text-slate-400'
+                    hasLowerCase ? 'text-emerald-600 font-bold' : 'text-black/45 dark:text-white/45'
                   }`}
                 >
                   {hasLowerCase ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
@@ -249,7 +244,7 @@ export default function RegisterPage() {
                 </div>
                 <div
                   className={`flex items-center gap-1.5 ${
-                    hasMinLength ? 'text-emerald-600 font-bold' : 'text-slate-400'
+                    hasMinLength ? 'text-emerald-600 font-bold' : 'text-black/45 dark:text-white/45'
                   }`}
                 >
                   {hasMinLength ? <Check className="w-3.5 h-3.5" /> : <X className="w-3.5 h-3.5" />}
@@ -261,10 +256,10 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-2.5 rounded-lg text-sm font-medium text-white bg-[#171717] hover:bg-[#262626] dark:bg-[#ededed] dark:text-[#171717] dark:hover:bg-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full py-3.5 rounded-full text-sm font-semibold text-white bg-black hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/90 transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
-              <UserPlus className="w-4 h-4" strokeWidth={1.5} />
-              <span>{submitting ? 'Creating account' : 'Create account'}</span>
+              <UserPlus className="w-4 h-4" />
+              <span>{submitting ? 'Creating account...' : 'Create Account'}</span>
             </button>
           </form>
 
@@ -274,7 +269,7 @@ export default function RegisterPage() {
               type="button"
               onClick={handleGoogleLogin}
               disabled={submitting}
-              className="w-full py-2.5 px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-750 font-semibold text-sm flex items-center justify-center gap-3 transition-colors shadow-sm"
+              className="w-full py-3 px-4 rounded-full border border-black/15 dark:border-white/15 bg-white dark:bg-[#1C1C1E] text-black dark:text-white hover:bg-[#F0F0F0] dark:hover:bg-white/10 font-semibold text-sm flex items-center justify-center gap-3 transition-colors"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24">
                 <path
@@ -299,11 +294,11 @@ export default function RegisterPage() {
           </div>
 
           {/* Link to Login */}
-          <div className="pt-2 text-center text-xs text-slate-500">
+          <div className="pt-1 text-center text-xs text-black/60 dark:text-white/60">
             Already have an account?{' '}
             <Link
               href="/login"
-              className="font-bold text-brand-600 dark:text-brand-400 hover:underline"
+              className="font-bold text-black dark:text-white underline"
             >
               Sign In here
             </Link>

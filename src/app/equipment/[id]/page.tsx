@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useParams, useRouter } from 'next/navigation';
 import { Equipment } from '../../../types';
 import { api } from '../../../services/api';
@@ -11,21 +12,16 @@ import LoadingSpinner from '../../../components/common/LoadingSpinner';
 import Swal from 'sweetalert2';
 import {
   MapPin,
-  Tag,
   Shield,
   Heart,
-  Calendar,
   CheckCircle2,
   AlertCircle,
-  ArrowLeft,
-  Share2,
+  ChevronRight,
   FileCheck,
-  User,
   Phone,
   Mail,
-  Zap,
+  Star,
 } from 'lucide-react';
-import Link from 'next/link';
 
 export default function EquipmentDetailsPage() {
   const { id } = useParams<{ id: string }>();
@@ -36,6 +32,7 @@ export default function EquipmentDetailsPage() {
   const [loading, setLoading] = useState(true);
   const [isFavorite, setIsFavorite] = useState(false);
   const [favoriteLoading, setFavoriteLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState<'details' | 'terms' | 'owner'>('details');
 
   // Modals state
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
@@ -58,7 +55,6 @@ export default function EquipmentDetailsPage() {
         const data = await api.getEquipmentById(id);
         setEquipment(data);
 
-        // Check if item is already in user favorites
         if (user) {
           const favs = await api.getMyFavorites();
           const exists = favs.some((f) => f.equipmentId && f.equipmentId._id === id);
@@ -124,8 +120,11 @@ export default function EquipmentDetailsPage() {
   if (!equipment) {
     return (
       <div className="max-w-3xl mx-auto py-20 text-center space-y-4 px-4">
-        <h2 className="text-2xl font-bold">Equipment not found</h2>
-        <Link href="/equipment" className="text-brand-500 font-bold hover:underline">
+        <h2 className="font-display text-2xl font-black uppercase">Equipment not found</h2>
+        <Link
+          href="/equipment"
+          className="inline-flex px-6 py-3 rounded-full bg-black text-white dark:bg-white dark:text-black text-sm font-semibold"
+        >
           Return to Equipment Catalog
         </Link>
       </div>
@@ -135,202 +134,266 @@ export default function EquipmentDetailsPage() {
   const isAvailable = equipment.availableQuantity > 0;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Breadcrumb Back Button */}
-      <div className="flex items-center justify-between">
-        <Link
-          href="/equipment"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to All Equipment</span>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12">
+      {/* Breadcrumb (SHOP.CO Style) */}
+      <nav className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-black/50 dark:text-white/50">
+        <Link href="/" className="hover:text-black dark:hover:text-white transition-colors">
+          Home
         </Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <Link href="/equipment" className="hover:text-black dark:hover:text-white transition-colors">
+          Equipment
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <Link
+          href={`/equipment?category=${encodeURIComponent(equipment.category)}`}
+          className="hover:text-black dark:hover:text-white transition-colors"
+        >
+          {equipment.category}
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <span className="text-black dark:text-white font-medium truncate max-w-[200px] sm:max-w-none">
+          {equipment.name}
+        </span>
+      </nav>
 
-        {/* Favorite & Share Buttons */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={toggleFavorite}
-            disabled={favoriteLoading}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs font-bold border transition-all ${
-              isFavorite
-                ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400'
-                : 'border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-            }`}
-          >
-            <Heart className={`w-4 h-4 ${isFavorite ? 'fill-rose-500 text-rose-500' : ''}`} />
-            <span>{isFavorite ? 'Saved in Favorites' : 'Add to Favorites'}</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Main 2-Column Details Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-        {/* Left Column: Image & Specifications */}
-        <div className="lg:col-span-7 space-y-6">
-          {/* Main Showcase Image */}
-          <div className="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 shadow-lg">
+      {/* Main 2-Column Product Hero (SHOP.CO Product Detail Layout) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        {/* Left: Showcase Image */}
+        <div className="lg:col-span-6 space-y-4">
+          <div className="relative rounded-[20px] overflow-hidden bg-[#F0EEED] dark:bg-[#1C1C1E]">
             <img
               src={equipment.image}
               alt={equipment.name}
-              className="w-full h-64 sm:h-[400px] lg:h-[460px] object-cover object-center"
+              className="w-full h-[340px] sm:h-[460px] object-cover object-center"
             />
-            <div className="absolute top-4 left-4">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/90 dark:bg-slate-900/90 text-slate-800 dark:text-slate-200 backdrop-blur-md shadow-md">
-                <Tag className="w-3.5 h-3.5 text-brand-500" />
-                {equipment.category}
-              </span>
-            </div>
             <div className="absolute top-4 right-4">
               <span
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white shadow-md ${
-                  isAvailable ? 'bg-emerald-500' : 'bg-rose-500'
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold shadow-sm ${
+                  isAvailable
+                    ? 'bg-white/95 dark:bg-black/85 text-black dark:text-white'
+                    : 'bg-rose-500 text-white'
                 }`}
               >
-                {isAvailable ? <CheckCircle2 className="w-3.5 h-3.5" /> : <AlertCircle className="w-3.5 h-3.5" />}
-                {isAvailable ? `In Stock (${equipment.availableQuantity})` : 'Currently Unavailable'}
+                {isAvailable ? (
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+                ) : (
+                  <AlertCircle className="w-3.5 h-3.5" />
+                )}
+                {isAvailable ? `In Stock (${equipment.availableQuantity})` : 'Out of Stock'}
               </span>
             </div>
           </div>
 
-          {/* Detailed Specs Grid */}
-          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              Equipment Technical Specifications
-            </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                <span className="text-slate-400 block font-semibold">Brand</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block truncate">
-                  {equipment.brand || 'Enterprise'}
-                </span>
-              </div>
-              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                <span className="text-slate-400 block font-semibold">Model</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block truncate">
-                  {equipment.model || 'Standard'}
-                </span>
-              </div>
-              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                <span className="text-slate-400 block font-semibold">Condition</span>
-                <span className="font-bold text-emerald-600 dark:text-emerald-400 text-sm mt-0.5 block truncate">
-                  {equipment.condition || 'Excellent'}
-                </span>
-              </div>
-              <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                <span className="text-slate-400 block font-semibold">Location</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200 text-sm mt-0.5 block truncate">
-                  {equipment.location}
-                </span>
-              </div>
+          {/* Technical Spec Chips */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="p-3.5 rounded-[16px] bg-[#F0EEED] dark:bg-[#1C1C1E]">
+              <span className="text-[11px] font-medium text-black/50 dark:text-white/50 block">
+                Brand
+              </span>
+              <span className="text-sm font-bold text-black dark:text-white truncate block mt-0.5">
+                {equipment.brand || 'Enterprise'}
+              </span>
             </div>
-          </div>
-
-          {/* Description */}
-          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">
-              Equipment Overview & Capability
-            </h3>
-            <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed whitespace-pre-line">
-              {equipment.description}
-            </p>
-          </div>
-
-          {/* Rental Terms and Conditions */}
-          <div className="p-6 rounded-3xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/60 space-y-3">
-            <div className="flex items-center gap-2 text-amber-900 dark:text-amber-300 font-bold text-sm">
-              <FileCheck className="w-4 h-4 text-amber-500" />
-              <span>Rental Terms & Conditions</span>
+            <div className="p-3.5 rounded-[16px] bg-[#F0EEED] dark:bg-[#1C1C1E]">
+              <span className="text-[11px] font-medium text-black/50 dark:text-white/50 block">
+                Model
+              </span>
+              <span className="text-sm font-bold text-black dark:text-white truncate block mt-0.5">
+                {equipment.model || 'Standard'}
+              </span>
             </div>
-            <p className="text-xs text-amber-950/80 dark:text-amber-200/80 leading-relaxed">
-              {equipment.terms ||
-                'Valid commercial license or state ID required at physical handover. Renter is liable for any damages beyond normal operational wear and tear.'}
-            </p>
+            <div className="p-3.5 rounded-[16px] bg-[#F0EEED] dark:bg-[#1C1C1E]">
+              <span className="text-[11px] font-medium text-black/50 dark:text-white/50 block">
+                Condition
+              </span>
+              <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 truncate block mt-0.5">
+                {equipment.condition || 'Excellent'}
+              </span>
+            </div>
+            <div className="p-3.5 rounded-[16px] bg-[#F0EEED] dark:bg-[#1C1C1E]">
+              <span className="text-[11px] font-medium text-black/50 dark:text-white/50 block">
+                Location
+              </span>
+              <span className="text-sm font-bold text-black dark:text-white truncate block mt-0.5">
+                {equipment.location}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Right Column: Pricing, Booking Card, Owner Card */}
-        <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-28">
-          {/* Reservation Box */}
-          <div className="p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-5">
-            <div>
-              <span className="text-xs font-medium text-[#737373] dark:text-[#85858b]">
-                Rental rate
+        {/* Right: Title, Rating, Price, Specs, Booking CTA */}
+        <div className="lg:col-span-6 space-y-5">
+          <div className="space-y-3">
+            <span className="text-xs font-semibold uppercase tracking-widest text-black/50 dark:text-white/50">
+              {equipment.category}
+            </span>
+            <h1 className="font-display text-3xl sm:text-4xl lg:text-[40px] font-black uppercase tracking-tight text-black dark:text-white leading-[1.08]">
+              {equipment.name}
+            </h1>
+
+            {/* Rating */}
+            <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1 text-amber-400">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-current" />
+                ))}
+              </div>
+              <span className="text-sm font-medium text-black dark:text-white">
+                4.9<span className="text-black/45 dark:text-white/45">/5</span>
               </span>
-              <div className="text-3xl font-semibold text-[#171717] dark:text-[#ededed] mt-1 tabular-nums">
+            </div>
+
+            {/* Price */}
+            <div className="flex items-baseline gap-2 pt-1">
+              <span className="text-3xl sm:text-4xl font-extrabold text-black dark:text-white">
                 ${equipment.rentalPrice}
-                <span className="text-sm font-normal text-[#737373] dark:text-[#85858b]">
-                  /{equipment.rentalType.toLowerCase()}
-                </span>
-              </div>
+              </span>
+              <span className="text-sm font-medium text-black/50 dark:text-white/50">
+                / {equipment.rentalType.toLowerCase()}
+              </span>
             </div>
+          </div>
 
-            <div className="space-y-3 py-3 border-y border-black/[0.06] dark:border-white/[0.06] text-xs">
-              <div className="flex justify-between items-center">
-                <span className="text-[#737373] dark:text-[#85858b]">Fleet availability</span>
-                <span className="font-medium text-[#171717] dark:text-[#ededed] tabular-nums">
-                  {equipment.availableQuantity} unit(s)
-                </span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-[#737373] dark:text-[#85858b]">Escrow security</span>
-                <span className="font-medium text-[#16a34a] dark:text-[#4cc38a]">
-                  Stripe protected
-                </span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-[#737373] dark:text-[#85858b]">Pick-up / Delivery</span>
-                <span className="font-medium text-[#171717] dark:text-[#ededed]">
-                  {equipment.location}
-                </span>
-              </div>
+          <p className="text-sm sm:text-base text-black/65 dark:text-white/65 leading-relaxed">
+            {equipment.description}
+          </p>
+
+          <hr className="border-black/10 dark:border-white/10" />
+
+          {/* Quick Rental Summary */}
+          <div className="space-y-2.5 text-sm">
+            <div className="flex items-center justify-between">
+              <span className="text-black/60 dark:text-white/60">Available Quantity</span>
+              <span className="font-bold text-black dark:text-white">
+                {equipment.availableQuantity} Unit(s)
+              </span>
             </div>
+            <div className="flex items-center justify-between">
+              <span className="text-black/60 dark:text-white/60">Pick-up / Delivery Location</span>
+              <span className="font-bold text-black dark:text-white inline-flex items-center gap-1">
+                <MapPin className="w-3.5 h-3.5" />
+                {equipment.location}
+              </span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-black/60 dark:text-white/60">Payment Protection</span>
+              <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                Stripe Verified Checkout
+              </span>
+            </div>
+          </div>
 
-            {/* Book Now Button */}
+          <hr className="border-black/10 dark:border-white/10" />
+
+          {/* Primary Action Row: Book Now Pill + Favorite Heart Pill */}
+          <div className="flex items-center gap-3 pt-1">
             <button
               onClick={() => setBookingModalOpen(true)}
               disabled={!isAvailable}
-              className="w-full py-3 rounded-lg text-sm font-medium text-white bg-[#171717] hover:bg-[#262626] dark:bg-[#ededed] dark:text-[#171717] dark:hover:bg-white transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="flex-1 py-4 px-8 rounded-full font-semibold text-white bg-black hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/90 transition-colors disabled:opacity-50 text-sm sm:text-base"
             >
-              <span>{isAvailable ? 'Book this equipment' : 'Out of stock'}</span>
+              {isAvailable ? 'Book Now' : 'Currently Unavailable'}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleFavorite}
+              disabled={favoriteLoading}
+              aria-label={isFavorite ? 'Remove from favorites' : 'Add to favorites'}
+              className={`p-4 rounded-full border transition-colors ${
+                isFavorite
+                  ? 'bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400'
+                  : 'border-black/15 dark:border-white/20 text-black dark:text-white hover:bg-[#F0F0F0] dark:hover:bg-white/10'
+              }`}
+            >
+              <Heart className={`w-5 h-5 ${isFavorite ? 'fill-rose-500 text-rose-500' : ''}`} />
             </button>
           </div>
+        </div>
+      </div>
 
-          {/* Owner Profile Card */}
-          <div className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              Equipment Owner Information
-            </span>
+      {/* SHOP.CO 3-Tab Information Section */}
+      <div className="pt-4">
+        <div className="grid grid-cols-3 border-b border-black/10 dark:border-white/10">
+          {[
+            { key: 'details', label: 'Equipment Details' },
+            { key: 'terms', label: 'Rental Terms' },
+            { key: 'owner', label: 'Owner Information' },
+          ].map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setActiveTab(tab.key as any)}
+              className={`pb-4 text-xs sm:text-base font-medium transition-colors border-b-2 -mb-[1px] ${
+                activeTab === tab.key
+                  ? 'border-black dark:border-white text-black dark:text-white font-semibold'
+                  : 'border-transparent text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
 
-            <div className="flex items-center gap-3">
-              <img
-                src={equipment.ownerPhoto || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80'}
-                alt={equipment.ownerName}
-                className="w-12 h-12 rounded-2xl object-cover border border-brand-500/30"
-              />
-              <div>
-                <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-                  {equipment.ownerName}
-                </h4>
-                <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
-                  <Shield className="w-3 h-3" />
-                  Verified Fleet Partner
+        <div className="py-8">
+          {activeTab === 'details' && (
+            <div className="p-6 sm:p-8 rounded-[20px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#161618] space-y-4">
+              <h3 className="text-lg font-bold text-black dark:text-white">
+                Overview &amp; Technical Capability
+              </h3>
+              <p className="text-sm text-black/70 dark:text-white/70 leading-relaxed whitespace-pre-line">
+                {equipment.description}
+              </p>
+            </div>
+          )}
+
+          {activeTab === 'terms' && (
+            <div className="p-6 sm:p-8 rounded-[20px] border border-black/10 dark:border-white/10 bg-[#F2F0F1] dark:bg-[#161618] space-y-3">
+              <div className="flex items-center gap-2 text-black dark:text-white font-bold text-base">
+                <FileCheck className="w-5 h-5" />
+                <span>Rental Terms &amp; Conditions</span>
+              </div>
+              <p className="text-sm text-black/70 dark:text-white/70 leading-relaxed">
+                {equipment.terms ||
+                  'Valid commercial license or state ID required at physical handover. Renter is liable for any damages beyond normal operational wear and tear.'}
+              </p>
+            </div>
+          )}
+
+          {activeTab === 'owner' && (
+            <div className="p-6 sm:p-8 rounded-[20px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#161618] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="flex items-center gap-4">
+                <img
+                  src={equipment.ownerPhoto || 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80'}
+                  alt={equipment.ownerName}
+                  className="w-16 h-16 rounded-full object-cover border border-black/10 dark:border-white/15"
+                />
+                <div>
+                  <h4 className="text-base font-bold text-black dark:text-white">
+                    {equipment.ownerName}
+                  </h4>
+                  <div className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
+                    <Shield className="w-3.5 h-3.5" />
+                    Verified Fleet Partner
+                  </div>
                 </div>
               </div>
-            </div>
 
-            <div className="pt-2 space-y-2 text-xs text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-brand-500" />
-                <span>{equipment.ownerEmail}</span>
-              </div>
-              {equipment.ownerPhone && (
+              <div className="space-y-2 text-sm text-black/70 dark:text-white/70">
                 <div className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-brand-500" />
-                  <span>{equipment.ownerPhone}</span>
+                  <Mail className="w-4 h-4 text-black dark:text-white" />
+                  <span>{equipment.ownerEmail}</span>
                 </div>
-              )}
+                {equipment.ownerPhone && (
+                  <div className="flex items-center gap-2">
+                    <Phone className="w-4 h-4 text-black dark:text-white" />
+                    <span>{equipment.ownerPhone}</span>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
 

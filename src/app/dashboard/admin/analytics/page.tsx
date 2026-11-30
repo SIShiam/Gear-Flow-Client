@@ -51,20 +51,20 @@ export default function AdminAnalyticsPage() {
   }
 
   const { stats, charts } = data;
-  const pieColors = ['#d97706', '#52525b', '#71717a', '#a1a1aa', '#3f3f46', '#27272a'];
+  const pieColors = ['#f59e0b', '#0284c7', '#10b981', '#8b5cf6', '#ec4899', '#f97316'];
 
   return (
     <div className="space-y-8">
       {/* Title */}
       <div>
-        <span className="text-xs font-medium text-[#737373] dark:text-[#85858b]">
-          Platform overview
+        <span className="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">
+          Challenge 3: Platform Overview
         </span>
-        <h1 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight mt-0.5">
-          Admin analytics
+        <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+          Admin Dashboard Analytics
         </h1>
-        <p className="text-xs text-[#737373] dark:text-[#85858b] mt-1">
-          Metrics across registered users, equipment fleet, booking volume, and gross revenue
+        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          Aggregated real-time metrics across registered users, equipment fleet, booking volume, and gross revenue.
         </p>
       </div>
 
@@ -118,45 +118,47 @@ export default function AdminAnalyticsPage() {
       {/* Interactive Charts Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Monthly Booking & Revenue Bar Chart */}
-        <div className="lg:col-span-7 p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-4">
+        <div className="lg:col-span-7 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-base font-medium text-[#171717] dark:text-[#ededed]">
-                Monthly revenue
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                Monthly Booking Volume & Revenue ($)
               </h3>
-              <p className="text-xs text-[#737373] dark:text-[#85858b]">Escrow transactions processed by month</p>
+              <p className="text-xs text-slate-400">Escrow transactions processed by month</p>
             </div>
-            <BarChartIcon className="w-4 h-4 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
+            <div className="p-2 rounded-xl bg-brand-50 dark:bg-brand-950/40 text-brand-500">
+              <BarChartIcon className="w-4 h-4" />
+            </div>
           </div>
 
           <div className="h-72 w-full pt-4">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={charts.monthlyStats}>
-                <CartesianGrid strokeDasharray="3 3" opacity={0.12} />
-                <XAxis dataKey="name" fontSize={11} stroke="#85858b" />
-                <YAxis fontSize={11} stroke="#85858b" />
+                <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
+                <XAxis dataKey="name" fontSize={11} stroke="#94a3b8" />
+                <YAxis fontSize={11} stroke="#94a3b8" />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#19191b',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                    borderRadius: '8px',
-                    color: '#ededed',
+                    backgroundColor: '#0f172a',
+                    border: 'none',
+                    borderRadius: '12px',
+                    color: '#fff',
                     fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="revenue" fill="#d97706" radius={[4, 4, 0, 0]} name="Gross Revenue ($)" />
+                <Bar dataKey="revenue" fill="#f59e0b" radius={[6, 6, 0, 0]} name="Gross Revenue ($)" />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </div>
 
         {/* Equipment by Category Pie Chart */}
-        <div className="lg:col-span-5 p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-4">
+        <div className="lg:col-span-5 p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div>
-            <h3 className="text-base font-medium text-[#171717] dark:text-[#ededed]">
-              Fleet by category
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">
+              Fleet by Industry Category
             </h3>
-            <p className="text-xs text-[#737373] dark:text-[#85858b]">Approved inventory distribution</p>
+            <p className="text-xs text-slate-400">Distribution of approved inventory</p>
           </div>
 
           <div className="h-64 w-full">

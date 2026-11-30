@@ -11,7 +11,7 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<{ success: boolean; message?: string }>;
   register: (name: string, email: string, password: string, photoURL?: string, role?: string) => Promise<{ success: boolean; message?: string }>;
   loginWithGoogle: (demoName?: string, demoEmail?: string) => Promise<{ success: boolean; message?: string }>;
-  quickDemoLogin: (role: UserRole) => Promise<void>;
+  quickDemoLogin: (role: 'Customer' | 'Owner') => Promise<void>;
   logout: () => void;
   updateUser: (updatedData: Partial<User>) => void;
 }
@@ -19,6 +19,25 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+
+const showAuthToast = (icon: 'success' | 'error' | 'info', title: string, text?: string, timer = 2200) => {
+  const isDark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
+  Swal.fire({
+    toast: true,
+    position: 'top-end',
+    icon,
+    title,
+    text,
+    showConfirmButton: false,
+    timer,
+    timerProgressBar: true,
+    background: isDark ? '#19191b' : '#ffffff',
+    color: isDark ? '#ededed' : '#171717',
+    customClass: {
+      popup: 'rounded-xl border border-black/10 dark:border-white/10 shadow-lg',
+    },
+  });
+};
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
@@ -81,41 +100,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('gearflow_token', data.token);
       localStorage.setItem('gearflow_user', JSON.stringify(data.user));
 
-      Swal.fire({
-        icon: 'success',
-        title: 'Welcome Back!',
-        text: `Logged in as ${data.user.name} (${data.user.role})`,
-        timer: 2000,
-        showConfirmButton: false,
-      });
+      showAuthToast('success', 'Signed in', `${data.user.name} (${data.user.role})`, 2000);
 
       return { success: true };
     } catch (error: any) {
-      // Fallback for demo accounts if server is unreachable
-      if (email.toLowerCase().includes('admin') && password === 'Admin123!') {
-        const demoAdmin: User = {
-          id: 'u-admin-1',
-          name: 'Alexander Sterling',
-          email: 'admin@gearflow.com',
-          role: 'Admin',
-          photoURL: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-          phone: '+1 (555) 019-9000',
-          address: 'GearFlow HQ, San Francisco, CA',
-        };
-        const mockToken = 'mock_jwt_admin_token_' + Date.now();
-        setToken(mockToken);
-        setUser(demoAdmin);
-        localStorage.setItem('gearflow_token', mockToken);
-        localStorage.setItem('gearflow_user', JSON.stringify(demoAdmin));
-        Swal.fire({ icon: 'success', title: 'Welcome Admin!', timer: 2000, showConfirmButton: false });
-        return { success: true };
-      }
-
-      Swal.fire({
-        icon: 'error',
-        title: 'Login Error',
-        text: error.message || 'Invalid email or password',
-      });
+      showAuthToast('error', 'Login Error', error.message || 'Invalid email or password', 3000);
       return { success: false, message: error.message };
     }
   };
@@ -143,21 +132,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('gearflow_token', data.token);
       localStorage.setItem('gearflow_user', JSON.stringify(data.user));
 
-      Swal.fire({
-        icon: 'success',
-        title: 'Account Created!',
-        text: `Welcome to GearFlow, ${data.user.name}!`,
-        timer: 2500,
-        showConfirmButton: false,
-      });
+      showAuthToast('success', 'Account Created', `Welcome to GearFlow, ${data.user.name}`, 2500);
 
       return { success: true };
     } catch (error: any) {
-      Swal.fire({
-        icon: 'error',
-        title: 'Registration Error',
-        text: error.message || 'Failed to register account',
-      });
+      showAuthToast('error', 'Registration Error', error.message || 'Failed to register account', 3000);
       return { success: false, message: error.message };
     }
   };
@@ -184,13 +163,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('gearflow_token', data.token);
       localStorage.setItem('gearflow_user', JSON.stringify(data.user));
 
-      Swal.fire({
-        icon: 'success',
-        title: 'Google Login Successful',
-        text: `Signed in as ${data.user.name} (${data.user.role})`,
-        timer: 2000,
-        showConfirmButton: false,
-      });
+      showAuthToast('success', 'Google Sign-In Successful', `${data.user.name} (${data.user.role})`, 2000);
 
       return { success: true };
     } catch {
@@ -210,22 +183,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       localStorage.setItem('gearflow_token', mockToken);
       localStorage.setItem('gearflow_user', JSON.stringify(googleUser));
 
-      Swal.fire({
-        icon: 'success',
-        title: 'Google Login Successful',
-        text: 'Signed in with Google as Customer',
-        timer: 2000,
-        showConfirmButton: false,
-      });
+      showAuthToast('success', 'Google Sign-In Successful', 'Signed in as Customer', 2000);
 
       return { success: true };
     }
   };
 
-  const quickDemoLogin = async (role: UserRole) => {
-    if (role === 'Admin') {
-      await login('admin@gearflow.com', 'Admin123!');
-    } else if (role === 'Owner') {
+  const quickDemoLogin = async (role: 'Customer' | 'Owner') => {
+    if (role === 'Owner') {
       await login('owner@gearflow.com', 'Owner123!');
     } else {
       await login('customer@gearflow.com', 'Customer123!');
@@ -237,13 +202,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
     localStorage.removeItem('gearflow_token');
     localStorage.removeItem('gearflow_user');
-    Swal.fire({
-      icon: 'info',
-      title: 'Logged Out',
-      text: 'You have been safely signed out.',
-      timer: 1500,
-      showConfirmButton: false,
-    });
+    showAuthToast('info', 'Signed out', 'You have been safely signed out.', 1500);
   };
 
   const updateUser = (updatedData: Partial<User>) => {

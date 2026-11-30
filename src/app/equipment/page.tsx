@@ -1,6 +1,7 @@
 'use client';
 
 import React, { Suspense, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Equipment } from '../../types';
 import { api } from '../../services/api';
@@ -8,13 +9,14 @@ import EquipmentCard from '../../components/equipment/EquipmentCard';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 import {
   Search,
-  Filter,
   SlidersHorizontal,
   RotateCcw,
-  Tag,
   ChevronLeft,
   ChevronRight,
   PackageOpen,
+  ArrowLeft,
+  ArrowRight,
+  X,
 } from 'lucide-react';
 
 function AllEquipmentContent() {
@@ -31,6 +33,7 @@ function AllEquipmentContent() {
   const [sort, setSort] = useState(searchParams.get('sort') || 'recently-added');
   const [page, setPage] = useState(1);
   const [limit] = useState(9); // 3x3 3-column grid
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   // Data state
   const [equipmentList, setEquipmentList] = useState<Equipment[]>([]);
@@ -99,227 +102,305 @@ function AllEquipmentContent() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Header */}
-      <div className="space-y-1.5">
-        <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
-          Verified fleet
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
+      {/* Breadcrumb */}
+      <nav className="flex items-center gap-2 text-xs sm:text-sm text-black/50 dark:text-white/50">
+        <Link href="/" className="hover:text-black dark:hover:text-white transition-colors">
+          Home
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5" />
+        <span className="text-black dark:text-white font-medium">
+          {category === 'All' ? 'All Equipment' : category}
         </span>
-        <h1 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
-          All equipment catalog
-        </h1>
-        <p className="text-sm text-[#525252] dark:text-[#a1a1a6] tabular-nums">
-          {totalItems} industrial, creative, and agricultural machines available for rent
-        </p>
-      </div>
+      </nav>
 
-      {/* Search & Filter Bar (Challenge 1) */}
-      <div className="p-5 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-4">
-        {/* Top search & sorting row */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-          {/* Search Box */}
-          <form onSubmit={handleSearchSubmit} className="md:col-span-8 flex items-center gap-2">
+      {/* 2-Column SHOP.CO Catalog Layout */}
+      <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start">
+        {/* Left Sidebar Filter Panel */}
+        <aside
+          className={`${
+            mobileFiltersOpen ? 'block' : 'hidden'
+          } lg:block w-full lg:w-[295px] shrink-0 rounded-[20px] border border-black/10 dark:border-white/10 bg-white dark:bg-[#161618] p-6 space-y-6`}
+        >
+          <div className="flex items-center justify-between pb-4 border-b border-black/10 dark:border-white/10">
+            <h2 className="text-lg font-bold text-black dark:text-white">Filters</h2>
+            <div className="flex items-center gap-2">
+              <SlidersHorizontal className="w-4 h-4 text-black/40 dark:text-white/40 hidden lg:block" />
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(false)}
+                className="lg:hidden p-1 rounded-full hover:bg-[#F0F0F0] dark:hover:bg-white/10"
+                aria-label="Close filters"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          {/* Categories List */}
+          <div className="space-y-3 pb-5 border-b border-black/10 dark:border-white/10">
+            <h3 className="text-sm font-bold text-black dark:text-white">Category</h3>
+            <div className="space-y-1.5">
+              {categories.map((cat) => {
+                const active = category === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => {
+                      setCategory(cat);
+                      setPage(1);
+                    }}
+                    className={`w-full flex items-center justify-between py-1.5 text-sm transition-colors text-left ${
+                      active
+                        ? 'text-black dark:text-white font-bold'
+                        : 'text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white'
+                    }`}
+                  >
+                    <span className="truncate">{cat}</span>
+                    <ChevronRight className="w-4 h-4 shrink-0 opacity-50" />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Price Range */}
+          <div className="space-y-3 pb-5 border-b border-black/10 dark:border-white/10">
+            <h3 className="text-sm font-bold text-black dark:text-white">Price Range ($)</h3>
+            <div className="grid grid-cols-2 gap-2.5">
+              <div>
+                <label className="text-[11px] text-black/50 dark:text-white/50 block mb-1">
+                  Min
+                </label>
+                <input
+                  type="number"
+                  placeholder="0"
+                  value={minPrice}
+                  onChange={(e) => setMinPrice(e.target.value)}
+                  className="w-full py-2 px-3 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-xs outline-none focus:ring-2 focus:ring-black/15"
+                />
+              </div>
+              <div>
+                <label className="text-[11px] text-black/50 dark:text-white/50 block mb-1">
+                  Max
+                </label>
+                <input
+                  type="number"
+                  placeholder="1000"
+                  value={maxPrice}
+                  onChange={(e) => setMaxPrice(e.target.value)}
+                  className="w-full py-2 px-3 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-xs outline-none focus:ring-2 focus:ring-black/15"
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Rental Type Pills */}
+          <div className="space-y-3 pb-5 border-b border-black/10 dark:border-white/10">
+            <h3 className="text-sm font-bold text-black dark:text-white">Rental Period</h3>
+            <div className="flex flex-wrap gap-2">
+              {['All', 'Daily', 'Weekly', 'Monthly'].map((type) => (
+                <button
+                  key={type}
+                  type="button"
+                  onClick={() => {
+                    setRentalType(type);
+                    setPage(1);
+                  }}
+                  className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
+                    rentalType === type
+                      ? 'bg-black text-white dark:bg-white dark:text-black'
+                      : 'bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black/70 dark:text-white/70 hover:bg-black/10 dark:hover:bg-white/10'
+                  }`}
+                >
+                  {type}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Availability */}
+          <div className="space-y-3 pb-2">
+            <h3 className="text-sm font-bold text-black dark:text-white">Availability</h3>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { label: 'All Stock', value: 'all' },
+                { label: 'In Stock Only', value: 'available' },
+              ].map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => {
+                    setAvailability(opt.value);
+                    setPage(1);
+                  }}
+                  className={`px-4 py-2 rounded-full text-xs font-medium transition-colors ${
+                    availability === opt.value
+                      ? 'bg-black text-white dark:bg-white dark:text-black'
+                      : 'bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black/70 dark:text-white/70 hover:bg-black/10 dark:hover:bg-white/10'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Apply & Reset Actions */}
+          <div className="space-y-2.5 pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setPage(1);
+                fetchEquipment();
+                setMobileFiltersOpen(false);
+              }}
+              className="w-full py-3 rounded-full text-sm font-semibold text-white bg-black hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/90 transition-colors"
+            >
+              Apply Filter
+            </button>
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              className="w-full py-2.5 rounded-full text-xs font-semibold border border-black/15 dark:border-white/15 text-black/70 dark:text-white/70 hover:bg-[#F0F0F0] dark:hover:bg-white/10 flex items-center justify-center gap-1.5 transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset All</span>
+            </button>
+          </div>
+        </aside>
+
+        {/* Right Main Catalog Area */}
+        <div className="flex-1 min-w-0 w-full space-y-6">
+          {/* Top Header + Sort + Mobile Filter Button */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h1 className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-black dark:text-white">
+                {category === 'All' ? 'All Equipment' : category}
+              </h1>
+              <p className="text-xs sm:text-sm text-black/55 dark:text-white/55 mt-0.5">
+                Showing {equipmentList.length} of {totalItems} verified equipment
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(!mobileFiltersOpen)}
+                className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-xs font-semibold text-black dark:text-white"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Filters</span>
+              </button>
+
+              <div className="flex items-center gap-2 text-xs sm:text-sm">
+                <span className="text-black/55 dark:text-white/55 hidden sm:inline">Sort by:</span>
+                <select
+                  value={sort}
+                  onChange={(e) => {
+                    setSort(e.target.value);
+                    setPage(1);
+                  }}
+                  className="py-2.5 px-4 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-xs sm:text-sm font-medium outline-none cursor-pointer"
+                >
+                  <option value="recently-added">Recently Added</option>
+                  <option value="price-low-to-high">Price: Low to High</option>
+                  <option value="price-high-to-low">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          {/* Search Bar */}
+          <form onSubmit={handleSearchSubmit} className="flex items-center gap-2.5">
             <div className="relative flex-grow">
-              <Search className="w-4 h-4 text-[#737373] dark:text-[#85858b] absolute left-3.5 top-3" strokeWidth={1.5} />
+              <Search className="w-4 h-4 text-black/40 dark:text-white/40 absolute left-4 top-3.5" />
               <input
                 type="text"
-                placeholder="Search by name, brand, or location"
+                placeholder="Search by equipment name, brand, or location..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-10 pr-4 py-2 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5] dark:bg-[#232325] text-[#171717] dark:text-[#ededed] text-sm outline-none focus:ring-2 focus:ring-amber-500/40"
+                className="w-full pl-11 pr-4 py-3 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/15 dark:focus:ring-white/20"
               />
             </div>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg text-sm font-medium text-white bg-[#171717] hover:bg-[#262626] dark:bg-[#ededed] dark:text-[#171717] dark:hover:bg-white transition-colors"
+              className="px-6 py-3 rounded-full text-sm font-semibold text-white bg-black hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/90 transition-colors shrink-0"
             >
               Search
             </button>
           </form>
 
-          {/* Sort Dropdown */}
-          <div className="md:col-span-4 flex items-center justify-end gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-[#737373] dark:text-[#85858b] shrink-0" strokeWidth={1.5} />
-            <select
-              value={sort}
-              onChange={(e) => {
-                setSort(e.target.value);
-                setPage(1);
-              }}
-              className="w-full py-2 px-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#f4f4f5] dark:bg-[#232325] text-[#171717] dark:text-[#ededed] text-sm outline-none focus:ring-2 focus:ring-amber-500/40"
-            >
-              <option value="recently-added">Sort: Recently Added</option>
-              <option value="price-low-to-high">Sort: Price Low to High</option>
-              <option value="price-high-to-low">Sort: Price High to Low</option>
-            </select>
-          </div>
-        </div>
+          {/* 3-Column Equipment Grid */}
+          {loading ? (
+            <div className="py-24 flex justify-center">
+              <LoadingSpinner size="lg" label="Searching verified machinery..." />
+            </div>
+          ) : equipmentList.length === 0 ? (
+            <div className="py-20 text-center space-y-4 rounded-[20px] border border-dashed border-black/15 dark:border-white/15 p-8">
+              <PackageOpen className="w-12 h-12 mx-auto text-black/40 dark:text-white/40" />
+              <h3 className="text-lg font-bold text-black dark:text-white">
+                No equipment matched your filters
+              </h3>
+              <p className="text-xs text-black/55 dark:text-white/55 max-w-sm mx-auto">
+                Try adjusting your search query, price parameters, or selecting &apos;All&apos; categories.
+              </p>
+              <button
+                onClick={handleResetFilters}
+                className="px-6 py-2.5 rounded-full text-xs font-semibold text-white bg-black dark:bg-white dark:text-black"
+              >
+                Clear All Filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+              {equipmentList.map((item, idx) => (
+                <EquipmentCard key={item._id} equipment={item} index={idx} />
+              ))}
+            </div>
+          )}
 
-        {/* Category Pills Slider */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-1 scrollbar-none">
-          <Tag className="w-4 h-4 text-brand-500 shrink-0 ml-1" />
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              onClick={() => {
-                setCategory(cat);
-                setPage(1);
-              }}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
-                category === cat
-                  ? 'bg-brand-500 text-white shadow-sm'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+          {/* SHOP.CO Style Pagination */}
+          {totalPages > 1 && (
+            <div className="pt-6 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-2">
+              <button
+                disabled={page <= 1}
+                onClick={() => setPage(page - 1)}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-black/10 dark:border-white/15 text-xs sm:text-sm font-medium disabled:opacity-40 hover:bg-[#F0F0F0] dark:hover:bg-white/10 transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" />
+                <span>Previous</span>
+              </button>
 
-        {/* Secondary Filter Row: Rental Type, Price Range, Availability */}
-        <div className="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3 items-center text-xs">
-          {/* Rental Type */}
-          <div>
-            <label className="block font-semibold text-slate-500 mb-1">Rental Type</label>
-            <select
-              value={rentalType}
-              onChange={(e) => {
-                setRentalType(e.target.value);
-                setPage(1);
-              }}
-              className="w-full py-1.5 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none"
-            >
-              <option value="All">All Types</option>
-              <option value="Daily">Daily</option>
-              <option value="Weekly">Weekly</option>
-              <option value="Monthly">Monthly</option>
-            </select>
-          </div>
+              <div className="flex items-center gap-1">
+                {[...Array(totalPages)].map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setPage(i + 1)}
+                    className={`w-9 h-9 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
+                      page === i + 1
+                        ? 'bg-[#F0F0F0] dark:bg-white/15 text-black dark:text-white font-bold'
+                        : 'text-black/50 dark:text-white/50 hover:bg-[#F0F0F0] dark:hover:bg-white/10'
+                    }`}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+              </div>
 
-          {/* Min Price */}
-          <div>
-            <label className="block font-semibold text-slate-500 mb-1">Min Price ($)</label>
-            <input
-              type="number"
-              placeholder="0"
-              value={minPrice}
-              onChange={(e) => setMinPrice(e.target.value)}
-              onBlur={() => {
-                setPage(1);
-                fetchEquipment();
-              }}
-              className="w-full py-1.5 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none"
-            />
-          </div>
-
-          {/* Max Price */}
-          <div>
-            <label className="block font-semibold text-slate-500 mb-1">Max Price ($)</label>
-            <input
-              type="number"
-              placeholder="1000"
-              value={maxPrice}
-              onChange={(e) => setMaxPrice(e.target.value)}
-              onBlur={() => {
-                setPage(1);
-                fetchEquipment();
-              }}
-              className="w-full py-1.5 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none"
-            />
-          </div>
-
-          {/* Availability Filter */}
-          <div>
-            <label className="block font-semibold text-slate-500 mb-1">Stock Status</label>
-            <select
-              value={availability}
-              onChange={(e) => {
-                setAvailability(e.target.value);
-                setPage(1);
-              }}
-              className="w-full py-1.5 px-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 outline-none"
-            >
-              <option value="all">All Availability</option>
-              <option value="available">In Stock Only</option>
-            </select>
-          </div>
-
-          {/* Reset Filters Button */}
-          <div className="col-span-2 sm:col-span-4 lg:col-span-1 flex items-end">
-            <button
-              onClick={handleResetFilters}
-              className="w-full py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center gap-1.5 font-bold transition-colors"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Reset</span>
-            </button>
-          </div>
+              <button
+                disabled={page >= totalPages}
+                onClick={() => setPage(page + 1)}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-black/10 dark:border-white/15 text-xs sm:text-sm font-medium disabled:opacity-40 hover:bg-[#F0F0F0] dark:hover:bg-white/10 transition-colors"
+              >
+                <span>Next</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
-
-      {/* 3-Column Equipment Grid Layout */}
-      {loading ? (
-        <div className="py-24 flex justify-center">
-          <LoadingSpinner size="lg" label="Searching verified machinery..." />
-        </div>
-      ) : equipmentList.length === 0 ? (
-        <div className="py-20 text-center space-y-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 p-8">
-          <PackageOpen className="w-12 h-12 mx-auto text-slate-400" />
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-            No equipment matched your filters
-          </h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
-            Try adjusting your search query, price parameters, or selecting 'All' categories.
-          </p>
-          <button
-            onClick={handleResetFilters}
-            className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-500"
-          >
-            Clear All Filters
-          </button>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {equipmentList.map((item, idx) => (
-            <EquipmentCard key={item._id} equipment={item} index={idx} />
-          ))}
-        </div>
-      )}
-
-      {/* Pagination Controls (Bonus Requirement 1) */}
-      {totalPages > 1 && (
-        <div className="pt-8 flex items-center justify-center gap-2">
-          <button
-            disabled={page <= 1}
-            onClick={() => setPage(page - 1)}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 disabled:opacity-30 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-
-          {[...Array(totalPages)].map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setPage(i + 1)}
-              className={`w-9 h-9 rounded-xl text-xs font-bold transition-colors ${
-                page === i + 1
-                  ? 'bg-brand-500 text-white shadow-sm'
-                  : 'border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
-            >
-              {i + 1}
-            </button>
-          ))}
-
-          <button
-            disabled={page >= totalPages}
-            onClick={() => setPage(page + 1)}
-            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 disabled:opacity-30 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-        </div>
-      )}
     </div>
   );
 }

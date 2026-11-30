@@ -7,24 +7,22 @@ import { Equipment, Review } from '../types';
 import { api } from '../services/api';
 import EquipmentCard from '../components/equipment/EquipmentCard';
 import {
-  Wrench,
-  Camera,
-  Truck,
-  Tractor,
-  Cpu,
-  PartyPopper,
   ShieldCheck,
   Zap,
   Clock,
   CreditCard,
   Headphones,
   Star,
-  Quote,
   ArrowRight,
-  CheckCircle,
+  CheckCircle2,
   Building2,
-  TrendingUp,
 } from 'lucide-react';
+
+const SparkleIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 56 56" fill="currentColor" className={className} aria-hidden="true">
+    <path d="M28 0C29.5 18.5 37.5 26.5 56 28C37.5 29.5 29.5 37.5 28 56C26.5 37.5 18.5 29.5 0 28C18.5 26.5 26.5 18.5 28 0Z" />
+  </svg>
+);
 
 export default function HomePage() {
   const [featuredEquipment, setFeaturedEquipment] = useState<Equipment[]>([]);
@@ -53,442 +51,412 @@ export default function HomePage() {
   const categories = [
     {
       name: 'Construction Equipment',
-      icon: Wrench,
-      description: 'Excavators, skid steers, cranes & concrete mixers',
-      itemsCount: '480+ Available',
-      image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=80',
+      span: 'lg:col-span-5',
+      image: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80',
     },
     {
       name: 'Photography Equipment',
-      icon: Camera,
-      description: 'Cinema cameras, prime lenses, drones & gimbals',
-      itemsCount: '320+ Available',
-      image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80',
+      span: 'lg:col-span-7',
+      image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=80',
     },
     {
       name: 'Vehicles & Transportation',
-      icon: Truck,
-      description: 'Heavy duty haulers, flatbeds & utility vans',
-      itemsCount: '190+ Available',
-      image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=600&q=80',
+      span: 'lg:col-span-7',
+      image: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80',
     },
     {
       name: 'Agriculture Equipment',
-      icon: Tractor,
-      description: 'Utility tractors, balers & orchard harvesters',
-      itemsCount: '150+ Available',
-      image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=600&q=80',
+      span: 'lg:col-span-5',
+      image: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?auto=format&fit=crop&w=800&q=80',
     },
     {
       name: 'Electronics',
-      icon: Cpu,
-      description: 'Thermal cameras, digital audio consoles & drones',
-      itemsCount: '210+ Available',
-      image: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=600&q=80',
+      span: 'lg:col-span-5',
+      image: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80',
     },
     {
       name: 'Event Equipment',
-      icon: PartyPopper,
-      description: 'Silent 50kVA generators, trussing & concert staging',
-      itemsCount: '180+ Available',
-      image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=600&q=80',
+      span: 'lg:col-span-7',
+      image: 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80',
     },
   ];
 
   const whyChooseUs = [
     {
       icon: CreditCard,
-      title: 'Affordable & Transparent Pricing',
-      description: 'Rent top-tier machinery at fair daily, weekly, or monthly rates without hidden broker fees.',
+      title: 'Affordable Rental Pricing',
+      description: 'Rent commercial machinery at transparent daily, weekly, or monthly rates without hidden broker fees.',
     },
     {
       icon: ShieldCheck,
-      title: '100% Verified Equipment Owners',
-      description: 'Every equipment owner is identity-vetted with certified inspection and maintenance logs.',
+      title: 'Verified Equipment Owners',
+      description: 'Every equipment owner is identity-vetted with documented inspection and maintenance records.',
     },
     {
       icon: Clock,
       title: 'Flexible Rental Periods',
-      description: 'Reserve by the day, week, or month with seamless extension options and flexible handoffs.',
+      description: 'Reserve by the day, week, or month with straightforward scheduling and handoff.',
     },
     {
       icon: Zap,
-      title: 'Stripe Protected Escrow',
-      description: 'Payments remain protected in secure Stripe escrow until you receive and verify the equipment.',
+      title: 'Secure Stripe Payments',
+      description: 'Every booking is processed through encrypted Stripe checkout with full transaction records.',
     },
     {
       icon: Headphones,
-      title: '24/7 Dedicated Support',
-      description: 'Direct priority assistance for job-site logistics, operator dispatch, and sudden schedule changes.',
+      title: '24/7 Dispatch Support',
+      description: 'Dedicated operations support for job-site logistics and schedule adjustments.',
     },
     {
       icon: Building2,
-      title: 'Commercial Insurance Coverage',
-      description: 'Comprehensive damage waiver and site indemnity policies built into every booking agreement.',
+      title: 'Commercial Coverage',
+      description: 'Clear rental terms and damage protection built into every booking agreement.',
     },
   ];
 
   const howItWorksSteps = [
     {
       step: '01',
-      title: 'Discover & Compare',
-      desc: 'Search our verified equipment catalog by category, location, and rental price to find the exact model you need.',
+      title: 'Browse & Filter',
+      desc: 'Search verified machinery by category, location, availability, and daily or monthly rate.',
     },
     {
       step: '02',
-      title: 'Select Rental Dates',
-      desc: 'Pick your start and finish dates. Our platform instantly calculates dynamic rates and checks real-time inventory.',
+      title: 'Pick Your Dates',
+      desc: 'Choose rental start and end dates, required quantity, and delivery address in seconds.',
     },
     {
       step: '03',
-      title: 'Secure Stripe Checkout',
-      desc: 'Complete booking with Stripe encryption. Funds are safely held in escrow until physical handover.',
+      title: 'Pay via Stripe',
+      desc: 'Complete secure Stripe checkout to lock in your reservation and receive instant confirmation.',
     },
     {
       step: '04',
       title: 'Operate & Return',
-      desc: 'Receive delivery directly to your job site, complete your project, and return equipment hassle-free.',
+      desc: 'Put the equipment to work on-site and return it smoothly when your rental period ends.',
     },
   ];
 
   return (
-    <div className="space-y-20 pb-20">
-      {/* 1. HERO BANNER SECTION (Framer Motion) */}
-      <section className="relative pt-10 pb-16 lg:pt-16 lg:pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left Content */}
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-7 space-y-6"
-            >
-              <p className="text-xs font-medium text-[#737373] dark:text-[#85858b]">
-                Commercial equipment rental marketplace
-              </p>
+    <div className="space-y-16 sm:space-y-24">
+      {/* 1. HERO BANNER SECTION + BLACK BRAND STRIP (SHOP.CO Aesthetic + Framer Motion) */}
+      <div>
+        <section className="bg-[#F2F0F1] dark:bg-[#141414] overflow-hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 lg:pt-14">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+              {/* Left Copy */}
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45 }}
+                className="lg:col-span-6 space-y-6 pb-4 lg:pb-16"
+              >
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[60px] font-black uppercase tracking-tight text-black dark:text-white leading-[1.02]">
+                  FIND EQUIPMENT THAT MATCHES YOUR WORK
+                </h1>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-medium text-[#171717] dark:text-[#ededed] tracking-[-0.02em] leading-[1.06]">
-                Rent industrial and creative gear directly from verified owners
-              </h1>
+                <p className="text-sm sm:text-base text-black/60 dark:text-white/60 leading-relaxed max-w-lg">
+                  Browse through our diverse range of meticulously maintained machinery, cinema cameras, and commercial gear, designed to power your toughest projects.
+                </p>
 
-              <p className="text-base sm:text-lg text-[#525252] dark:text-[#a1a1a6] leading-relaxed max-w-xl">
-                GearFlow connects contractors, film crews, and agricultural operators with inspected machinery. Browse live inventory, book dates, and pay through Stripe escrow.
-              </p>
-
-              {/* CTA Buttons */}
-              <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
-                <Link
-                  href="/equipment"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-medium text-white bg-[#171717] hover:bg-[#262626] dark:bg-[#ededed] dark:text-[#171717] dark:hover:bg-white transition-colors"
-                >
-                  <span>Explore equipment</span>
-                  <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-                </Link>
-
-                <Link
-                  href="/dashboard/owner/add-equipment"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-medium border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#19191b] text-[#171717] dark:text-[#ededed] hover:bg-[#f4f4f5] dark:hover:bg-[#232325] transition-colors"
-                >
-                  <span>List your equipment</span>
-                </Link>
-              </div>
-
-              {/* Metrics Bar */}
-              <div className="pt-8 grid grid-cols-3 gap-4 border-t border-black/[0.08] dark:border-white/[0.08]">
-                <div>
-                  <div className="text-2xl sm:text-[28px] font-medium text-[#171717] dark:text-[#ededed] tabular-nums">1,500+</div>
-                  <div className="text-xs text-[#737373] dark:text-[#85858b] mt-1">Active listings</div>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+                  <Link
+                    href="/equipment"
+                    className="inline-flex items-center justify-center gap-2 px-12 py-4 rounded-full text-sm font-semibold text-white bg-black hover:bg-black/85 dark:bg-white dark:text-black dark:hover:bg-white/90 transition-colors"
+                  >
+                    <span>Rent Now</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                  <Link
+                    href="/dashboard/owner/add-equipment"
+                    className="inline-flex items-center justify-center px-8 py-4 rounded-full text-sm font-semibold border border-black/15 dark:border-white/20 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                  >
+                    List Your Gear
+                  </Link>
                 </div>
-                <div>
-                  <div className="text-2xl sm:text-[28px] font-medium text-[#171717] dark:text-[#ededed] tabular-nums">99.8%</div>
-                  <div className="text-xs text-[#737373] dark:text-[#85858b] mt-1">Inspected fleet</div>
-                </div>
-                <div>
-                  <div className="text-2xl sm:text-[28px] font-medium text-[#171717] dark:text-[#ededed] tabular-nums">$4.8M+</div>
-                  <div className="text-xs text-[#737373] dark:text-[#85858b] mt-1">Renter savings</div>
-                </div>
-              </div>
-            </motion.div>
 
-            {/* Right Visual Image Card (Framer Motion) */}
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-5 relative"
-            >
-              <div className="relative rounded-2xl overflow-hidden border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#19191b]">
-                <img
-                  src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1000&q=80"
-                  alt="Industrial Machinery"
-                  className="w-full h-64 sm:h-[360px] lg:h-[420px] object-cover"
-                />
-                <div className="p-5 border-t border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-4">
-                  <div>
-                    <h3 className="text-sm font-medium text-[#171717] dark:text-[#ededed]">
-                      Caterpillar and Bobcat Fleet
-                    </h3>
-                    <p className="text-xs text-[#737373] dark:text-[#85858b] mt-0.5">
-                      Pre-inspected machinery ready for site dispatch
-                    </p>
+                {/* 3-Column Metrics */}
+                <div className="pt-6 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg">
+                  <div className="pr-3 border-r border-black/10 dark:border-white/10">
+                    <div className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-black dark:text-white leading-tight">
+                      200+
+                    </div>
+                    <div className="text-[11px] sm:text-xs text-black/60 dark:text-white/60 mt-1">
+                      Verified Owners
+                    </div>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#525252] dark:text-[#a1a1a6] shrink-0">
-                    <span className="w-2 h-2 rounded-full bg-[#16a34a] dark:bg-[#4cc38a]" />
-                    Live stock
-                  </span>
+                  <div className="pr-3 border-r border-black/10 dark:border-white/10">
+                    <div className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-black dark:text-white leading-tight">
+                      2,000+
+                    </div>
+                    <div className="text-[11px] sm:text-xs text-black/60 dark:text-white/60 mt-1">
+                      Quality Equipment
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-2xl sm:text-3xl lg:text-[36px] font-bold text-black dark:text-white leading-tight">
+                      30,000+
+                    </div>
+                    <div className="text-[11px] sm:text-xs text-black/60 dark:text-white/60 mt-1">
+                      Happy Renters
+                    </div>
+                  </div>
                 </div>
+              </motion.div>
+
+                {/* Right Visual with Animated 4-Point Sparkles */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="lg:col-span-6 relative flex justify-center self-end"
+              >
+                <motion.div
+                  animate={{ rotate: [0, 12, 0], scale: [1, 1.08, 1] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                  className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 pointer-events-none"
+                >
+                  <SparkleIcon className="w-12 h-12 sm:w-16 sm:h-16 text-black dark:text-white" />
+                </motion.div>
+                <motion.div
+                  animate={{ rotate: [0, -15, 0], scale: [1, 1.12, 1] }}
+                  transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+                  className="absolute bottom-24 left-4 sm:bottom-36 sm:left-4 z-10 pointer-events-none"
+                >
+                  <SparkleIcon className="w-8 h-8 sm:w-10 sm:h-10 text-black dark:text-white" />
+                </motion.div>
+
+                <div className="relative w-full rounded-t-[28px] lg:rounded-t-[32px] overflow-hidden bg-white dark:bg-[#1C1C1E] shadow-sm">
+                  <img
+                    src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1000&q=80"
+                    alt="Industrial Machinery Showcase"
+                    className="w-full h-72 sm:h-[400px] lg:h-[480px] object-cover"
+                  />
+                </div>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* Solid Black Partner / Brand Strip */}
+        <div className="bg-black text-white dark:bg-white dark:text-black py-7 sm:py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center sm:justify-between gap-6 sm:gap-8 text-lg sm:text-2xl lg:text-3xl font-display font-black tracking-wider uppercase">
+            <span>CATERPILLAR</span>
+            <span>JOHN DEERE</span>
+            <span>SONY PRO</span>
+            <span>DEWALT</span>
+            <span>BOBCAT</span>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. FEATURED EQUIPMENT SECTION (6 MongoDB Limit Items - Framer Motion) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10 sm:mb-14 space-y-2">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-black uppercase tracking-tight text-black dark:text-white">
+            FEATURED EQUIPMENT
+          </h2>
+          <p className="text-sm text-black/60 dark:text-white/60">
+            Top-rated machinery and production gear ready for immediate booking
+          </p>
+        </div>
+
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[...Array(6)].map((_, idx) => (
+              <div key={idx} className="space-y-3 animate-pulse">
+                <div className="h-60 sm:h-64 rounded-[20px] bg-[#F0EEED] dark:bg-[#1C1C1E]" />
+                <div className="h-4 w-24 bg-[#F0EEED] dark:bg-[#1C1C1E] rounded" />
+                <div className="h-5 w-3/4 bg-[#F0EEED] dark:bg-[#1C1C1E] rounded" />
+                <div className="h-6 w-1/3 bg-[#F0EEED] dark:bg-[#1C1C1E] rounded" />
               </div>
-            </motion.div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            {featuredEquipment.map((item, idx) => (
+              <EquipmentCard key={item._id} equipment={item} index={idx} />
+            ))}
+          </div>
+        )}
+
+        <div className="mt-10 sm:mt-12 text-center">
+          <Link
+            href="/equipment"
+            className="inline-flex items-center justify-center px-14 py-3.5 rounded-full text-sm font-semibold border border-black/15 dark:border-white/20 text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors"
+          >
+            View All
+          </Link>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <hr className="border-black/10 dark:border-white/10" />
+      </div>
+
+      {/* 3. CATEGORIES SECTION (Bento Container - Framer Motion) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-[28px] sm:rounded-[40px] bg-[#F0F0F0] dark:bg-[#141414] p-6 sm:p-10 lg:p-14">
+          <h2 className="font-display text-center text-3xl sm:text-4xl lg:text-[48px] font-black uppercase tracking-tight text-black dark:text-white mb-8 sm:mb-12">
+            BROWSE BY CATEGORY
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5">
+            {categories.map((cat, idx) => (
+              <motion.div
+                key={cat.name}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: idx * 0.06 }}
+                className={cat.span}
+              >
+                <Link
+                  href={`/equipment?category=${encodeURIComponent(cat.name)}`}
+                  className="group relative block h-52 sm:h-64 rounded-[20px] overflow-hidden bg-white dark:bg-[#1C1C1E] border border-black/5 dark:border-white/10"
+                >
+                  <img
+                    src={cat.image}
+                    alt={cat.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/75 to-transparent dark:from-black/85 dark:via-black/55 dark:to-transparent" />
+                  <div className="absolute top-6 left-6 max-w-[220px]">
+                    <h3 className="text-xl sm:text-2xl font-bold text-black dark:text-white leading-snug">
+                      {cat.name}
+                    </h3>
+                  </div>
+                </Link>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 2. CATEGORIES SECTION (Framer Motion) */}
+      {/* 4. WHY CHOOSE US SECTION */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="space-y-2 mb-10">
-          <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
-            Equipment categories
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
-            Browse by trade and industry
+        <div className="text-center mb-10 sm:mb-12 space-y-2">
+          <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-black dark:text-white">
+            WHY CHOOSE GEARFLOW
           </h2>
-          <p className="text-sm text-[#525252] dark:text-[#a1a1a6] max-w-xl">
-            From earthmoving machinery to cinema camera packages, find the gear built for your job.
+          <p className="text-sm text-black/60 dark:text-white/60 max-w-xl mx-auto">
+            Transparent pricing, verified equipment owners, and secure Stripe checkout on every rental.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categories.map((cat, idx) => {
-            const Icon = cat.icon;
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {whyChooseUs.map((feature, idx) => {
+            const Icon = feature.icon;
             return (
               <motion.div
-                key={cat.name}
-                initial={{ opacity: 0, y: 10 }}
+                key={feature.title}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.4, delay: idx * 0.06 }}
+                whileHover={{ y: -5 }}
+                className="p-6 sm:p-7 rounded-[20px] bg-white dark:bg-[#161618] border border-black/10 dark:border-white/10 space-y-3 hover:border-black/25 dark:hover:border-white/25 transition-colors shadow-sm hover:shadow-md"
               >
-                <Link
-                  href={`/equipment?category=${encodeURIComponent(cat.name)}`}
-                  className="group block rounded-xl overflow-hidden border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#19191b] hover:border-black/20 dark:hover:border-white/20 transition-colors"
-                >
-                  <div className="relative h-44 w-full overflow-hidden bg-[#f4f4f5] dark:bg-[#232325]">
-                    <img
-                      src={cat.image}
-                      alt={cat.name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-5 space-y-2">
-                    <div className="flex items-center justify-between text-xs text-[#737373] dark:text-[#85858b]">
-                      <span className="inline-flex items-center gap-2">
-                        <Icon className="w-4 h-4" strokeWidth={1.5} />
-                        <span className="font-mono tabular-nums">{cat.itemsCount}</span>
-                      </span>
-                      <ArrowRight className="w-4 h-4 text-[#737373] dark:text-[#85858b] group-hover:text-[#171717] dark:group-hover:text-[#ededed] transition-colors" strokeWidth={1.5} />
-                    </div>
-                    <h3 className="text-base font-medium text-[#171717] dark:text-[#ededed]">
-                      {cat.name}
-                    </h3>
-                    <p className="text-xs text-[#525252] dark:text-[#a1a1a6]">
-                      {cat.description}
-                    </p>
-                  </div>
-                </Link>
+                <div className="w-11 h-11 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <h3 className="text-lg font-bold text-black dark:text-white">
+                  {feature.title}
+                </h3>
+                <p className="text-sm text-black/60 dark:text-white/60 leading-relaxed">
+                  {feature.description}
+                </p>
               </motion.div>
             );
           })}
         </div>
       </section>
 
-      {/* 3. FEATURED EQUIPMENT SECTION (6 MongoDB Limit Items - Framer Motion) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-          <div className="space-y-1.5">
-            <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
-              Verified fleet
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
-              Featured equipment
-            </h2>
-            <p className="text-sm text-[#525252] dark:text-[#a1a1a6]">
-              Inspected machinery and production gear ready for reservation
-            </p>
-          </div>
-          <Link
-            href="/equipment"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#b45309] dark:text-[#fbbf24] hover:underline"
-          >
-            <span>View all equipment</span>
-            <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-          </Link>
-        </div>
-
-        {loading ? (
-          <div className="py-16 text-center text-sm text-[#737373] dark:text-[#85858b]">
-            Loading featured machinery
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredEquipment.map((item, idx) => (
-              <EquipmentCard key={item._id} equipment={item} index={idx} />
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* 4. WHY CHOOSE US SECTION */}
-      <section className="bg-[#f4f4f5] dark:bg-[#0f0f10] py-16 border-y border-black/[0.08] dark:border-white/[0.08]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="space-y-2 mb-12">
-            <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
-              Platform standards
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
-              Why contractors rent on GearFlow
-            </h2>
-            <p className="text-sm text-[#525252] dark:text-[#a1a1a6] max-w-xl">
-              Direct owner pricing, documented maintenance, and escrow-backed reservations.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {whyChooseUs.map((feature) => {
-              const Icon = feature.icon;
-              return (
-                <div
-                  key={feature.title}
-                  className="p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-3"
-                >
-                  <Icon className="w-5 h-5 text-[#737373] dark:text-[#85858b]" strokeWidth={1.5} />
-                  <h3 className="text-base font-medium text-[#171717] dark:text-[#ededed]">
-                    {feature.title}
-                  </h3>
-                  <p className="text-sm text-[#525252] dark:text-[#a1a1a6] leading-relaxed">
-                    {feature.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* 5. EXTRA SECTION 1: HOW IT WORKS */}
-      <section id="how-it-works" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="space-y-2 mb-12">
-          <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
-            Rental workflow
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
-            How GearFlow works
+      <section id="how-it-works" className="scroll-mt-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4 }}
+          className="text-center mb-10 sm:mb-12 space-y-2"
+        >
+          <h2 className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-black dark:text-white">
+            HOW IT WORKS
           </h2>
-          <p className="text-sm text-[#525252] dark:text-[#a1a1a6] max-w-xl">
-            Reserve heavy machinery or camera packages in four steps.
+          <p className="text-sm text-black/60 dark:text-white/60 max-w-xl mx-auto">
+            Book heavy machinery or production equipment in four simple steps.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {howItWorksSteps.map((step) => (
-            <div
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {howItWorksSteps.map((step, idx) => (
+            <motion.div
               key={step.step}
-              className="p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08] space-y-3"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              whileHover={{ y: -6, scale: 1.02 }}
+              className="p-6 sm:p-7 rounded-[20px] bg-[#F2F0F1] dark:bg-[#141414] border border-transparent hover:border-black/10 dark:hover:border-white/15 space-y-3 transition-colors"
             >
-              <div className="text-sm font-mono text-[#737373] dark:text-[#85858b] tabular-nums">
+              <span className="font-display text-3xl font-black text-black/25 dark:text-white/25 block">
                 {step.step}
-              </div>
-              <h3 className="text-base font-medium text-[#171717] dark:text-[#ededed]">
+              </span>
+              <h3 className="text-lg font-bold text-black dark:text-white">
                 {step.title}
               </h3>
-              <p className="text-xs text-[#525252] dark:text-[#a1a1a6] leading-relaxed">
+              <p className="text-xs sm:text-sm text-black/60 dark:text-white/60 leading-relaxed">
                 {step.desc}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </section>
 
       {/* 6. CUSTOMER REVIEWS SECTION (At least 4 reviews) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="space-y-2 mb-12">
-          <span className="text-xs font-medium text-[#737373] dark:text-[#85858b] block">
-            Customer reviews
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-medium text-[#171717] dark:text-[#ededed] tracking-tight">
-            Feedback from builders and crews
+        <div className="mb-8 sm:mb-10">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-[48px] font-black uppercase tracking-tight text-black dark:text-white">
+            OUR HAPPY CUSTOMERS
           </h2>
-          <p className="text-sm text-[#525252] dark:text-[#a1a1a6] max-w-xl">
-            Reviews from site superintendents, event producers, and cinematographers.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {reviews.map((rev, idx) => (
-            <div
+            <motion.div
               key={idx}
-              className="flex flex-col justify-between p-6 rounded-xl bg-white dark:bg-[#19191b] border border-black/[0.08] dark:border-white/[0.08]"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: idx * 0.07 }}
+              whileHover={{ y: -4 }}
+              className="flex flex-col justify-between p-6 sm:p-7 rounded-[20px] bg-white dark:bg-[#161618] border border-black/10 dark:border-white/10 hover:border-black/25 dark:hover:border-white/25 transition-colors"
             >
               <div className="space-y-3">
-                <div className="flex items-center gap-1 text-amber-500">
+                <div className="flex items-center gap-1 text-amber-400">
                   {[...Array(rev.rating)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-current" strokeWidth={1.5} />
+                    <Star key={i} className="w-4 h-4 fill-current" />
                   ))}
                 </div>
-                <p className="text-xs text-[#525252] dark:text-[#a1a1a6] leading-relaxed">
-                  "{rev.comment}"
+
+                <div className="flex items-center gap-1.5">
+                  <h4 className="text-base font-bold text-black dark:text-white">
+                    {rev.customerName}
+                  </h4>
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                </div>
+
+                <p className="text-xs sm:text-sm text-black/60 dark:text-white/60 leading-relaxed">
+                  &ldquo;{rev.comment}&rdquo;
                 </p>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center gap-3">
-                <img
-                  src={rev.customerPhoto}
-                  alt={rev.customerName}
-                  className="w-9 h-9 rounded-full object-cover"
-                />
-                <div className="min-w-0">
-                  <h4 className="text-xs font-medium text-[#171717] dark:text-[#ededed] truncate">
-                    {rev.customerName}
-                  </h4>
-                  <p className="text-[11px] text-[#737373] dark:text-[#85858b] truncate">
-                    {rev.customerRole}
-                  </p>
-                </div>
+              <div className="mt-5 pt-3 border-t border-black/5 dark:border-white/10 text-xs text-black/50 dark:text-white/50 truncate">
+                {rev.customerRole}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
-      </section>
-
-      {/* 7. EXTRA SECTION 2: OWNER FLEET MONETIZATION / CTA */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-[#171717] dark:bg-[#19191b] text-[#ededed] p-8 sm:p-12 border border-white/[0.08]">
-          <div className="max-w-2xl space-y-4">
-            <span className="text-xs font-medium text-[#a1a1a6] block">
-              For equipment owners
-            </span>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-medium tracking-tight leading-tight">
-              List idle machinery and manage rentals in one place
-            </h2>
-            <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed">
-              Set daily, weekly, or monthly rates on excavators, generators, tractors, and camera packages with Stripe-protected payouts.
-            </p>
-            <div className="pt-2 flex flex-col sm:flex-row gap-3">
-              <Link
-                href="/dashboard/owner/add-equipment"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-medium text-[#171717] bg-[#ededed] hover:bg-white transition-colors"
-              >
-                <span>List equipment</span>
-                <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg text-sm font-medium border border-white/[0.12] hover:bg-white/[0.06] text-[#ededed] transition-colors"
-              >
-                <span>Contact fleet support</span>
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
     </div>

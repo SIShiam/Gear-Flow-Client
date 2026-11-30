@@ -1,27 +1,34 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
+import { Plus_Jakarta_Sans, Archivo } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '../context/ThemeContext';
 import { AuthProvider } from '../context/AuthContext';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 
-const ibmPlexSans = IBM_Plex_Sans({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-sans',
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  variable: '--font-mono',
+  weight: ['700', '800', '900'],
+  variable: '--font-display',
 });
 
 export const metadata: Metadata = {
-  title: 'GearFlow | Commercial Equipment Rental Marketplace',
+  title: 'GearFlow | Equipment Rental Marketplace',
   description:
-    'Rent industrial, construction, camera, and agricultural equipment with verified owners, escrow protection, and Stripe payments.',
+    'Rent industrial, construction, camera, and agricultural equipment seamlessly with verified owners, escrow protection, and Stripe instant payments.',
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/logo.png', type: 'image/png' },
+    ],
+    apple: '/logo.png',
+  },
   keywords: [
     'equipment rental',
     'heavy machinery rental',
@@ -38,8 +45,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${ibmPlexSans.variable} ${ibmPlexMono.variable}`} suppressHydrationWarning>
-      <body className="min-h-screen flex flex-col bg-[#fafafa] dark:bg-[#141415] text-[#171717] dark:text-[#ededed] antialiased selection:bg-amber-600 selection:text-white">
+    <html lang="en" className={`${jakarta.variable} ${archivo.variable}`} suppressHydrationWarning>
+      <body className="min-h-screen flex flex-col bg-white dark:bg-[#0A0A0A] text-black dark:text-white antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
         <ThemeProvider>
           <AuthProvider>
             <Navbar />
