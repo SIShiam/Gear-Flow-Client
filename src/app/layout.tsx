@@ -1,18 +1,19 @@
+
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans, Archivo } from 'next/font/google';
+import { DM_Sans, Unbounded } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '../context/ThemeContext';
 import { AuthProvider } from '../context/AuthContext';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 
-const jakarta = Plus_Jakarta_Sans({
+const dmSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
 });
 
-const archivo = Archivo({
+const unbounded = Unbounded({
   subsets: ['latin'],
   weight: ['700', '800', '900'],
   variable: '--font-display',
@@ -45,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${archivo.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${dmSans.variable} ${unbounded.variable}`} suppressHydrationWarning>
       <body className="min-h-screen flex flex-col bg-white dark:bg-[#0A0A0A] text-black dark:text-white antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
         <ThemeProvider>
           <AuthProvider>

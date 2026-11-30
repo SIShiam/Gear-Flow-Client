@@ -118,7 +118,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           totalAmount,
           paymentStatus: 'Pending',
           bookingStatus: 'Pending',
+          createdAt: new Date().toISOString(),
         };
+        if (typeof window !== 'undefined') {
+          const existing = JSON.parse(localStorage.getItem('gearflow_local_bookings') || '[]');
+          localStorage.setItem('gearflow_local_bookings', JSON.stringify([mockBooking, ...existing]));
+        }
         onProceedToPayment(mockBooking);
       }
     } catch (err: any) {
@@ -129,7 +134,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200">
       <div className="relative w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
         {/* Header */}
         <div className="px-6 py-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
@@ -208,7 +213,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <input
                 type="text"
                 required
-                placeholder="+1 (555) 000-0000"
                 value={contactNumber}
                 onChange={(e) => setContactNumber(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none"
@@ -225,7 +229,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             <input
               type="text"
               required
-              placeholder="e.g. 1044 Industrial Blvd, Austin, TX"
               value={deliveryAddress}
               onChange={(e) => setDeliveryAddress(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none"
@@ -240,7 +243,6 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             </label>
             <textarea
               rows={2}
-              placeholder="Special instructions, gate code, operator certification notes..."
               value={additionalNotes}
               onChange={(e) => setAdditionalNotes(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500 outline-none resize-none"

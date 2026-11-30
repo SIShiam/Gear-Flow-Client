@@ -102,7 +102,6 @@ export default function ContactPage() {
                   <input
                     type="text"
                     required
-                    placeholder="Marcus Sterling"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -115,7 +114,6 @@ export default function ContactPage() {
                   <input
                     type="email"
                     required
-                    placeholder="marcus@turner.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -130,7 +128,6 @@ export default function ContactPage() {
                 <input
                   type="text"
                   required
-                  placeholder="Equipment Rental Inquiry or Fleet Listing Support"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -144,7 +141,6 @@ export default function ContactPage() {
                 <textarea
                   required
                   rows={4}
-                  placeholder="Describe your machinery requirement, dates, or question..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500 resize-none"

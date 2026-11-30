@@ -5,12 +5,14 @@ import { useAuth } from '../../context/AuthContext';
 import Swal from 'sweetalert2';
 import { User, Mail, Phone, MapPin, Image as ImageIcon, Save, ShieldCheck } from 'lucide-react';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const rawApiUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+const API_BASE_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
 
 export const ProfileView: React.FC = () => {
   const { user, token, updateUser } = useAuth();
 
   const [name, setName] = useState(user?.name || '');
+  const [email, setEmail] = useState(user?.email || '');
   const [photoURL, setPhotoURL] = useState(user?.photoURL || '');
   const [phone, setPhone] = useState(user?.phone || '');
   const [address, setAddress] = useState(user?.address || '');
@@ -28,7 +30,7 @@ export const ProfileView: React.FC = () => {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({ name, photoURL, phone, address }),
+        body: JSON.stringify({ name, email, photoURL, phone, address }),
       });
 
       const data = await res.json();
@@ -43,7 +45,7 @@ export const ProfileView: React.FC = () => {
         });
       } else {
         // Fallback for offline local state
-        updateUser({ name, photoURL, phone, address });
+        updateUser({ name, email, photoURL, phone, address });
         Swal.fire({
           icon: 'success',
           title: 'Profile Saved',
@@ -53,7 +55,7 @@ export const ProfileView: React.FC = () => {
         });
       }
     } catch {
-      updateUser({ name, photoURL, phone, address });
+      updateUser({ name, email, photoURL, phone, address });
       Swal.fire({
         icon: 'success',
         title: 'Profile Saved',
@@ -120,13 +122,14 @@ export const ProfileView: React.FC = () => {
             <div>
               <label className="block text-xs font-bold uppercase text-slate-600 dark:text-slate-300 mb-1 flex items-center gap-1.5">
                 <Mail className="w-3.5 h-3.5 text-brand-500" />
-                Email Address (Read Only)
+                Email Address
               </label>
               <input
                 type="email"
-                disabled
-                value={user.email}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/40 text-slate-500 text-sm outline-none cursor-not-allowed"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
               />
             </div>
           </div>
@@ -139,7 +142,6 @@ export const ProfileView: React.FC = () => {
               </label>
               <input
                 type="text"
-                placeholder="+1 (555) 000-0000"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -153,7 +155,6 @@ export const ProfileView: React.FC = () => {
               </label>
               <input
                 type="url"
-                placeholder="https://images.unsplash.com/..."
                 value={photoURL}
                 onChange={(e) => setPhotoURL(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -168,7 +169,6 @@ export const ProfileView: React.FC = () => {
             </label>
             <input
               type="text"
-              placeholder="e.g. 100 Industrial Parkway, Austin, TX"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"

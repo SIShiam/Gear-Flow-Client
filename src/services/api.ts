@@ -1,6 +1,7 @@
 import { Equipment, Review, Booking, FavoriteItem, AdminAnalytics, OwnerAnalytics } from '../types';
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+const rawApiUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api').replace(/\/+$/, '');
+const API_BASE_URL = rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl}/api`;
 
 // Helper for authenticated fetch headers
 const getAuthHeaders = (): HeadersInit => {
@@ -391,15 +392,34 @@ export const api = {
 
   // Booking endpoints
   createBooking: async (payload: any): Promise<any> => {
-    const res = await fetch(`${API_BASE_URL}/bookings`, {
-      method: 'POST',
-      headers: getAuthHeaders(),
-      body: JSON.stringify(payload),
-    });
-    return res.json();
+    try {
+      const res = await fetch(`${API_BASE_URL}/bookings`, {
+        method: 'POST',
+        headers: getAuthHeaders(),
+        body: JSON.stringify(payload),
+      });
+      return await res.json();
+    } catch {
+      return { success: false };
+    }
   },
 
   getCustomerRentals: async (): Promise<Booking[]> => {
+    const getLocalUserRentals = (): Booking[] => {
+      if (typeof window === 'undefined') return [];
+      try {
+        const localBookings: Booking[] = JSON.parse(localStorage.getItem('gearflow_local_bookings') || '[]');
+        const storedUser = JSON.parse(localStorage.getItem('gearflow_user') || 'null');
+        if (!storedUser) return localBookings;
+        return localBookings.filter(
+          (b) => b.customerEmail === storedUser.email || b.customerId === storedUser.id
+        );
+      } catch {
+        return [];
+      }
+    };
+
+    const localRentals = getLocalUserRentals();
     try {
       const res = await fetch(`${API_BASE_URL}/bookings/customer/my-rentals`, {
         headers: getAuthHeaders(),
@@ -407,9 +427,11 @@ export const api = {
       });
       if (!res.ok) throw new Error('Failed');
       const data = await res.json();
-      return data.data || [];
+      const remoteRentals: Booking[] = data.data || [];
+      const seen = new Set(remoteRentals.map((r) => r._id));
+      return [...localRentals.filter((r) => !seen.has(r._id)), ...remoteRentals];
     } catch {
-      return [];
+      return localRentals;
     }
   },
 

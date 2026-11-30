@@ -166,6 +166,11 @@ export const Footer: React.FC = () => {
                     List Your Gear
                   </Link>
                 </li>
+                <li>
+                  <Link href="/admin-login" className="hover:text-black dark:hover:text-white transition-colors">
+                    Admin Portal
+                  </Link>
+                </li>
               </ul>
             </div>
 

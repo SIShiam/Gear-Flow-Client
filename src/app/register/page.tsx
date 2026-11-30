@@ -15,6 +15,8 @@ import {
   X,
   UserPlus,
   Building,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import Swal from 'sweetalert2';
 
@@ -26,6 +28,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState('');
   const [photoURL, setPhotoURL] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState<'Customer' | 'Owner'>('Customer');
   const [submitting, setSubmitting] = useState(false);
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
@@ -80,10 +83,10 @@ export default function RegisterPage() {
 
   const handleGoogleLogin = async () => {
     setSubmitting(true);
-    const result = await loginWithGoogle();
+    const result = await loginWithGoogle(name || undefined, email || undefined, role);
     setSubmitting(false);
     if (result.success) {
-      router.push('/dashboard/rentals');
+      router.push(role === 'Owner' ? '/dashboard/owner/analytics' : '/dashboard/rentals');
     }
   };
 
@@ -150,7 +153,7 @@ export default function RegisterPage() {
                 <input
                   type="text"
                   required
-                  placeholder="e.g. John Doe or Apex Rentals"
+                  placeholder="Enter your full name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
@@ -168,7 +171,7 @@ export default function RegisterPage() {
                 <input
                   type="email"
                   required
-                  placeholder="name@company.com"
+                  placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
@@ -186,7 +189,7 @@ export default function RegisterPage() {
                 <div className="relative flex-1">
                   <input
                     type="url"
-                    placeholder="https://i.ibb.co/..."
+                    placeholder="Paste image URL or upload"
                     value={photoURL}
                     onChange={(e) => setPhotoURL(e.target.value)}
                     className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
@@ -214,14 +217,22 @@ export default function RegisterPage() {
               </label>
               <div className="relative">
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   required
-                  placeholder="Create secure password"
+                  placeholder="Create a password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
+                  className="w-full px-4 py-3 pl-11 pr-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
                 />
                 <Lock className="w-4 h-4 text-black/40 dark:text-white/40 absolute left-4 top-3.5" />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-4 top-3.5 text-black/45 dark:text-white/45 hover:text-black dark:hover:text-white transition-colors"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
 
               {/* Password Validation Live Indicator Checklist */}
@@ -289,7 +300,11 @@ export default function RegisterPage() {
                   d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
                 />
               </svg>
-              <span>Register via Google (Customer)</span>
+              <span>
+                {role === 'Owner'
+                  ? 'Register Via Google (Equipment Owner)'
+                  : 'Register via Google (Customer)'}
+              </span>
             </button>
           </div>
 

@@ -42,6 +42,21 @@ export const StripeCheckoutModal: React.FC<StripeCheckoutModalProps> = ({
       const generatedTxId = `TXN_STRIPE_${Date.now()}_${Math.random().toString(36).substring(7).toUpperCase()}`;
       await api.confirmPayment(booking._id, generatedTxId);
 
+      // Update local fallback booking if present so it appears as Paid/Confirmed in Dashboard
+      if (typeof window !== 'undefined') {
+        const localBookings = JSON.parse(localStorage.getItem('gearflow_local_bookings') || '[]');
+        const idx = localBookings.findIndex((b: any) => b._id === booking._id);
+        if (idx !== -1) {
+          localBookings[idx] = {
+            ...localBookings[idx],
+            paymentStatus: 'Paid',
+            bookingStatus: 'Confirmed',
+            transactionId: generatedTxId,
+          };
+          localStorage.setItem('gearflow_local_bookings', JSON.stringify(localBookings));
+        }
+      }
+
       // 4. Trigger confetti explosion
       confetti({
         particleCount: 120,
@@ -71,7 +86,7 @@ export const StripeCheckoutModal: React.FC<StripeCheckoutModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-md animate-in fade-in duration-200">
       <div className="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden">
         {/* Header with Stripe Branding */}
         <div className="px-6 py-5 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white flex items-center justify-between">
@@ -151,7 +166,6 @@ export const StripeCheckoutModal: React.FC<StripeCheckoutModalProps> = ({
                 <input
                   type="text"
                   required
-                  placeholder="MM/YY"
                   value={cardExpiry}
                   onChange={(e) => setCardExpiry(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -165,7 +179,6 @@ export const StripeCheckoutModal: React.FC<StripeCheckoutModalProps> = ({
                 <input
                   type="text"
                   required
-                  placeholder="CVC"
                   value={cardCvc}
                   onChange={(e) => setCardCvc(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"

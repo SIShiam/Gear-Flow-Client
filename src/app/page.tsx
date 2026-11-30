@@ -18,12 +18,6 @@ import {
   Building2,
 } from 'lucide-react';
 
-const SparkleIcon = ({ className }: { className?: string }) => (
-  <svg viewBox="0 0 56 56" fill="currentColor" className={className} aria-hidden="true">
-    <path d="M28 0C29.5 18.5 37.5 26.5 56 28C37.5 29.5 29.5 37.5 28 56C26.5 37.5 18.5 29.5 0 28C18.5 26.5 26.5 18.5 28 0Z" />
-  </svg>
-);
-
 export default function HomePage() {
   const [featuredEquipment, setFeaturedEquipment] = useState<Equipment[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -204,28 +198,13 @@ export default function HomePage() {
                 </div>
               </motion.div>
 
-                {/* Right Visual with Animated 4-Point Sparkles */}
+              {/* Right Visual */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="lg:col-span-6 relative flex justify-center self-end"
               >
-                <motion.div
-                  animate={{ rotate: [0, 12, 0], scale: [1, 1.08, 1] }}
-                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 pointer-events-none"
-                >
-                  <SparkleIcon className="w-12 h-12 sm:w-16 sm:h-16 text-black dark:text-white" />
-                </motion.div>
-                <motion.div
-                  animate={{ rotate: [0, -15, 0], scale: [1, 1.12, 1] }}
-                  transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
-                  className="absolute bottom-24 left-4 sm:bottom-36 sm:left-4 z-10 pointer-events-none"
-                >
-                  <SparkleIcon className="w-8 h-8 sm:w-10 sm:h-10 text-black dark:text-white" />
-                </motion.div>
-
                 <div className="relative w-full rounded-t-[28px] lg:rounded-t-[32px] overflow-hidden bg-white dark:bg-[#1C1C1E] shadow-sm">
                   <img
                     src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?auto=format&fit=crop&w=1000&q=80"

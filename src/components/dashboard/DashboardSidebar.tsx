@@ -58,7 +58,7 @@ export const DashboardSidebar: React.FC = () => {
       : customerLinks;
 
   return (
-    <aside className="w-full lg:w-72 bg-white dark:bg-[#111111] border-b lg:border-b-0 lg:border-r border-black/10 dark:border-white/10 flex flex-col justify-between p-4 lg:p-6 lg:min-h-[calc(100vh-5rem)] shrink-0">
+    <aside className="w-full lg:w-72 bg-white dark:bg-[#111111] border-b lg:border-b-0 lg:border-r border-black/10 dark:border-white/10 flex flex-col p-4 lg:p-6 lg:sticky lg:top-20 lg:h-[calc(100vh-5rem)] lg:overflow-y-auto shrink-0">
       <div>
         {/* Mobile Compact Header + Toggle */}
         <div className="flex items-center justify-between lg:hidden">
@@ -138,8 +138,8 @@ export const DashboardSidebar: React.FC = () => {
         </div>
       </div>
 
-      {/* Bottom Quick Return & Logout */}
-      <div className={`${mobileOpen ? 'block mt-4' : 'hidden'} lg:block pt-4 lg:pt-6 border-t border-black/10 dark:border-white/10 space-y-1.5`}>
+      {/* Quick Return & Logout */}
+      <div className={`${mobileOpen ? 'block mt-4' : 'hidden'} lg:block mt-4 lg:mt-8 pt-4 lg:pt-5 border-t border-black/10 dark:border-white/10 space-y-1.5`}>
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}

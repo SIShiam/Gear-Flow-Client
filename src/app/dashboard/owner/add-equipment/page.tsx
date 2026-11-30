@@ -140,7 +140,6 @@ export default function AddEquipmentPage() {
             <input
               type="text"
               required
-              placeholder="e.g. Caterpillar 320 Hydraulic Excavator"
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -156,7 +155,6 @@ export default function AddEquipmentPage() {
             <textarea
               required
               rows={4}
-              placeholder="Detail horse-power, attachment compatibility, dimensions, fuel specs, operational capabilities..."
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500 resize-none"
@@ -191,7 +189,6 @@ export default function AddEquipmentPage() {
               <input
                 type="text"
                 required
-                placeholder="e.g. Austin, TX"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -210,7 +207,6 @@ export default function AddEquipmentPage() {
                 type="number"
                 required
                 min={1}
-                placeholder="650"
                 value={rentalPrice}
                 onChange={(e) => setRentalPrice(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -273,7 +269,6 @@ export default function AddEquipmentPage() {
               </label>
               <input
                 type="text"
-                placeholder="e.g. Caterpillar / Sony"
                 value={brand}
                 onChange={(e) => setBrand(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -286,7 +281,6 @@ export default function AddEquipmentPage() {
               </label>
               <input
                 type="text"
-                placeholder="e.g. CAT 320 Next Gen"
                 value={model}
                 onChange={(e) => setModel(e.target.value)}
                 className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -304,7 +298,6 @@ export default function AddEquipmentPage() {
               <input
                 type="url"
                 required
-                placeholder="https://images.unsplash.com/... or https://i.ibb.co/..."
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
                 className="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500"
@@ -335,7 +328,6 @@ export default function AddEquipmentPage() {
             </label>
             <textarea
               rows={3}
-              placeholder="License requirements, security deposit, fuel policy, travel radius limits..."
               value={terms}
               onChange={(e) => setTerms(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-sm outline-none focus:ring-2 focus:ring-brand-500 resize-none"

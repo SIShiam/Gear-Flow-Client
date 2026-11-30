@@ -5,17 +5,18 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useAuth } from '../../context/AuthContext';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
-import { Mail, Lock, LogIn, User, Briefcase } from 'lucide-react';
+import { Mail, Lock, LogIn, Eye, EyeOff } from 'lucide-react';
 
 function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectPath = searchParams.get('redirect') || '/';
 
-  const { login, loginWithGoogle, quickDemoLogin } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -38,13 +39,6 @@ function LoginContent() {
     }
   };
 
-  const handleQuickDemo = async (role: 'Customer' | 'Owner') => {
-    setSubmitting(true);
-    await quickDemoLogin(role);
-    setSubmitting(false);
-    router.push(redirectPath);
-  };
-
   return (
     <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-[#F2F0F1]/60 dark:bg-[#0A0A0A]">
       <div className="max-w-md w-full space-y-6">
@@ -65,31 +59,6 @@ function LoginContent() {
 
         {/* Form Container */}
         <div className="p-6 sm:p-8 rounded-[24px] bg-white dark:bg-[#161618] border border-black/10 dark:border-white/10 space-y-5 shadow-sm">
-          {/* Quick Demo Login Bar */}
-          <div className="p-3.5 rounded-[16px] bg-[#F0F0F0] dark:bg-[#1C1C1E] text-center space-y-2.5">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-black/55 dark:text-white/55 block">
-              Quick Demo Access
-            </span>
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => handleQuickDemo('Owner')}
-                className="py-2 px-3 rounded-full bg-white dark:bg-[#161618] text-black dark:text-white font-semibold border border-black/10 dark:border-white/10 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors flex items-center justify-center gap-1.5"
-              >
-                <Briefcase className="w-3.5 h-3.5" />
-                <span>Owner</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickDemo('Customer')}
-                className="py-2 px-3 rounded-full bg-white dark:bg-[#161618] text-black dark:text-white font-semibold border border-black/10 dark:border-white/10 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors flex items-center justify-center gap-1.5"
-              >
-                <User className="w-3.5 h-3.5" />
-                <span>Customer</span>
-              </button>
-            </div>
-          </div>
-
           {/* Email / Password Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
@@ -100,7 +69,7 @@ function LoginContent() {
                 <input
                   type="email"
                   required
-                  placeholder="name@company.com"
+                  placeholder="Enter your email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
@@ -115,14 +84,22 @@ function LoginContent() {
               </label>
               <div className="relative">
                 <input
-                  type="password"
+                  type={showPassword ? 'text' : 'password'}
                   required
-                  placeholder="••••••••"
+                  placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 pl-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
+                  className="w-full px-4 py-3 pl-11 pr-11 rounded-full bg-[#F0F0F0] dark:bg-[#1C1C1E] text-black dark:text-white text-sm outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/20"
                 />
                 <Lock className="w-4 h-4 text-black/40 dark:text-white/40 absolute left-4 top-3.5" />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  className="absolute right-4 top-3.5 text-black/45 dark:text-white/45 hover:text-black dark:hover:text-white transition-colors"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
               </div>
             </div>
 
@@ -173,15 +150,26 @@ function LoginContent() {
             <span>Sign In with Google</span>
           </button>
 
-          {/* Redirect to Register */}
-          <div className="pt-1 text-center text-xs text-black/60 dark:text-white/60">
-            Don&apos;t have an account yet?{' '}
-            <Link
-              href="/register"
-              className="font-bold text-black dark:text-white underline"
-            >
-              Register here
-            </Link>
+          {/* Redirect to Register & Admin Portal */}
+          <div className="pt-1 text-center space-y-2 text-xs text-black/60 dark:text-white/60">
+            <p>
+              Don&apos;t have an account yet?{' '}
+              <Link
+                href="/register"
+                className="font-bold text-black dark:text-white underline"
+              >
+                Register here
+              </Link>
+            </p>
+            <p className="pt-1 border-t border-black/10 dark:border-white/10">
+              Platform Administrator?{' '}
+              <Link
+                href="/admin-login"
+                className="font-bold text-black dark:text-white underline"
+              >
+                Admin Login Portal →
+              </Link>
+            </p>
           </div>
         </div>
       </div>
