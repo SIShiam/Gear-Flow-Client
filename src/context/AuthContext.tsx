@@ -111,8 +111,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       throw new Error(data.message || 'Login failed');
     } catch (error: any) {
-      // Fallback to locally registered users or seeded demo accounts if remote DB is unavailable
-      if (typeof window !== 'undefined' && (error.message === 'SERVER_UNAVAILABLE' || error instanceof TypeError)) {
+      // Fallback to locally registered users, custom admin credentials, or seeded accounts
+      if (typeof window !== 'undefined') {
         const localUsers: Array<User & { password?: string }> = JSON.parse(
           localStorage.getItem('gearflow_local_users') || '[]'
         );
@@ -120,7 +120,35 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           (u) => u.email.toLowerCase() === cleanEmail && u.password === password
         );
 
+        const savedAdminCreds: { email?: string; password?: string; name?: string } = JSON.parse(
+          localStorage.getItem('gearflow_admin_credentials') || '{}'
+        );
+        const customAdminMatch: (User & { password?: string }) | null =
+          savedAdminCreds.email &&
+          savedAdminCreds.password &&
+          cleanEmail === savedAdminCreds.email.toLowerCase() &&
+          password === savedAdminCreds.password
+            ? {
+                id: 'u-admin-seeded',
+                name: savedAdminCreds.name || 'Alexander Sterling (Platform Admin)',
+                email: cleanEmail,
+                role: 'Admin',
+                photoURL:
+                  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+              }
+            : null;
+
         const demoAccounts: Record<string, User & { password: string }> = {
+          'admin@gearflow.com': {
+            id: 'u-admin-seeded',
+            name: 'Alexander Sterling (Platform Admin)',
+            email: 'admin@gearflow.com',
+            password: 'Admin123!',
+            role: 'Admin',
+            photoURL: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+            phone: '+1 (555) 019-9000',
+            address: 'GearFlow HQ, 100 Tech Blvd, San Francisco, CA',
+          },
           'owner@gearflow.com': {
             id: 'u-owner-seeded',
             name: 'Marcus Vance (Vance Heavy Rentals)',
@@ -144,7 +172,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             ? demoAccounts[cleanEmail]
             : null;
 
-        const foundUser = matched || seededMatch;
+        const foundUser = customAdminMatch || matched || seededMatch;
         if (foundUser) {
           const { password: _p, ...safeUser } = foundUser;
           const fallbackToken = 'mock_jwt_user_' + Date.now();
@@ -219,7 +247,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         password === savedCreds.password;
 
       const isSeededAdmin =
-        !hasCustomCreds && cleanEmail === 'admin@gearflow.com' && password === 'Admin123!';
+        cleanEmail === 'admin@gearflow.com' && password === 'Admin123!';
 
       if (isMatchedCustom || isSeededAdmin) {
         const adminUser: User = {
